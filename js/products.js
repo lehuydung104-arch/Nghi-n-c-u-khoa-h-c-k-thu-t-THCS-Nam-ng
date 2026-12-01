@@ -13,9 +13,7 @@ var tuKhoaSanPham = "";
    Nhiệm vụ: Khởi động trang, đọc bộ lọc ?nghe=... trên URL (nếu có) và vẽ lưới.
    ---------------------------------------------------------------------------- */
 function khoiTaoTrangSanPham() {
-  veThanhDieuHuong("products");
-  veChanTrang();
-  khoiTaoTienIchChung();
+  khoiTaoKhungTrang("products");
 
   // Nếu bấm từ trang Tri thức nghề sang (VD: products.html?nghe=dan-lat)
   var ngheTuUrl = layThamSoUrl("nghe");

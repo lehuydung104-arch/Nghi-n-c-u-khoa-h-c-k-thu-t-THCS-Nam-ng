@@ -14,9 +14,7 @@ var maNgheDangXem = "dua-tre-luong";
    Nhiệm vụ: Khởi động trang, đọc tham số ?nghe=... trên URL và hiển thị nghề.
    ---------------------------------------------------------------------------- */
 function khoiTaoTrangNghe() {
-  veThanhDieuHuong("crafts");
-  veChanTrang();
-  khoiTaoTienIchChung();
+  khoiTaoKhungTrang("crafts");
 
   // Nếu URL có ?nghe=dan-lat thì mở thẳng tab Đan lát
   var ngheTuUrl = layThamSoUrl("nghe");
@@ -81,28 +79,12 @@ function hienThiNoiDungNghe(craftId) {
   });
   htmlNguyenLieu += "</ul>";
 
-  // 2. Tạo khung video YouTube (hoặc khung thông báo nếu chưa có video)
-  var htmlVideo = "";
-  if (nghe.videoEmbedUrl && nghe.videoEmbedUrl.trim() !== "") {
-    htmlVideo =
-      '<div class="video-box">' +
-      '<iframe src="' +
-      escapeHtml(nghe.videoEmbedUrl) +
-      '" title="' +
-      escapeHtml(nghe.tenNghe) +
-      '" allowfullscreen></iframe>' +
-      "</div>";
-  } else {
-    htmlVideo =
-      '<div class="photo-placeholder" style="min-height:210px;">' +
-      '<div class="placeholder-icon">🎬</div>' +
-      '<div class="placeholder-title">Video tư liệu nghề đang cập nhật</div>' +
-      '<div class="placeholder-hint">' +
-      escapeHtml(nghe.ghiChuVideo) +
-      " Khi có video YouTube, chỉ cần dán link vào mục <code>videoEmbedUrl</code> trong <code>data/crafts.js</code>." +
-      "</div>" +
-      "</div>";
-  }
+  // 2. Tạo khung video tư liệu nghề (dùng hàm chung taoKhungVideo từ js/common.js)
+  var htmlVideo = taoKhungVideo(
+    nghe.videoEmbedUrl,
+    "Video tư liệu " + nghe.tenNghe,
+    nghe.ghiChuVideo
+  );
 
   // 3. Tạo dòng thời gian quy trình chế tác từng bước (Timeline)
   var htmlQuyTrinh = '<div class="timeline">';
@@ -139,7 +121,7 @@ function hienThiNoiDungNghe(craftId) {
       '<div class="step-badge">Bước ' + buoc.buocSo + "</div>" +
       '<h3 style="font-size:20px; margin-bottom:10px;">' + escapeHtml(buoc.tieuDe) + "</h3>" +
       '<p style="color:var(--mau-chu-phu); margin-bottom:14px;">' + escapeHtml(buoc.moTa) + "</p>" +
-      '<a class="btn btn-soft btn-sm" href="media-manager.html?target=' + encodeURIComponent(khoaMucAnh) + '">' +
+      '<a class="btn btn-soft btn-sm chi-admin" href="media-manager.html?target=' + encodeURIComponent(khoaMucAnh) + '">' +
       "📷 Thêm / Quản lý ảnh Bước " + buoc.buocSo +
       " (" + dsAnhBuoc.length + " ảnh)" +
       "</a>" +

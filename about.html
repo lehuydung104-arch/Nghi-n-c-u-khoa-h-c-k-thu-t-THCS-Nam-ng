@@ -48,11 +48,11 @@
               <li><span>Trường học</span><strong>Trường Tiểu học và THCS Nam Động</strong></li>
               <li><span>Địa phương</span><strong>Xã Thiên Phủ</strong></li>
               <li><span>Lĩnh vực dự thi</span><strong>Công nghệ thông tin</strong></li>
-              <li><span>Phiên bản hiện tại</span><strong>v1.0.0 (Giai đoạn 1 – Quảng bá)</strong></li>
-              <li><span>Giai đoạn tiếp theo</span><strong>Bổ sung đặt hàng &amp; QR chuyển khoản khi cần</strong></li>
+              <li><span>Phiên bản hiện tại</span><strong id="hien-thi-phien-ban">v1.1.0</strong></li>
+              <li><span>Định hướng mở rộng</span><strong>Bổ sung đặt hàng &amp; QR chuyển khoản khi cần</strong></li>
             </ul>
-            <div class="notice-box" style="margin-top:12px;">
-              💡 <strong>Dễ bảo trì &amp; mở rộng:</strong> Toàn bộ dữ liệu nghề, hộ sản xuất và sản phẩm được tách riêng trong thư mục <code>data/</code>. Học sinh lớp 9 có thể tự cập nhật sản phẩm mới mà không cần sửa mã giao diện.
+            <div class="notice-box chi-admin" style="margin-top:12px;">
+              💡 <strong>Ghi chú cho quản trị:</strong> Dữ liệu nghề, hộ sản xuất và sản phẩm nằm gọn trong thư mục <code>data/</code> để học sinh lớp 9 dễ tự cập nhật.
             </div>
           </div>
         </div>
@@ -64,7 +64,7 @@
               <span class="section-kicker">Nhật ký thực địa</span>
               <h2>Hình ảnh hoạt động khảo sát của nhóm</h2>
             </div>
-            <a class="btn btn-outline btn-sm" href="media-manager.html?target=site:group">📷 Thêm ảnh hoạt động nhóm</a>
+            <a class="btn btn-outline btn-sm chi-admin" href="media-manager.html?target=site:group">📷 Thêm ảnh hoạt động nhóm</a>
           </div>
           <div id="vung-anh-nhom" class="grid-3"></div>
         </div>
@@ -85,9 +85,12 @@
   <script>
     // Khởi tạo trang Giới thiệu và hiển thị ảnh hoạt động khảo sát
     document.addEventListener("DOMContentLoaded", function () {
-      veThanhDieuHuong("about");
-      veChanTrang();
-      khoiTaoTienIchChung();
+      khoiTaoKhungTrang("about");
+
+      var thePhienBan = document.getElementById("hien-thi-phien-ban");
+      if (thePhienBan && window.SITE_CONFIG) {
+        thePhienBan.textContent = window.SITE_CONFIG.phienBan;
+      }
 
       taiKhoAnhNguoiDung().then(function () {
         var vung = document.getElementById("vung-anh-nhom");

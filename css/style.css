@@ -1295,6 +1295,84 @@ main {
 }
 
 /* ----------------------------------------------------------------------------
+   13B. PHÂN TÁCH CHẾ ĐỘ NGƯỜI DÙNG CUỐI & CHẾ ĐỘ QUẢN TRỊ (ADMIN)
+   - Khi chưa bật Admin (mặc định), mọi phần tử gắn lớp .chi-admin tự động ẩn.
+   - Khi bật Admin (body có lớp .che-do-admin), mọi nút tự hiện lại nguyên vẹn.
+   ---------------------------------------------------------------------------- */
+body:not(.che-do-admin) .chi-admin {
+  display: none !important;
+}
+
+/* Thanh trạng thái nhỏ gọn trên cùng khi đang ở chế độ Quản trị */
+.admin-bar {
+  background: #24221f;
+  color: #f8f5ee;
+  font-size: 13px;
+  padding: 8px 0;
+}
+
+.admin-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.admin-bar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-bar a,
+.admin-bar button {
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-family: var(--font-noi-dung);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-bar a:hover,
+.admin-bar button:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* Khung khóa gọn khi khách mở trực tiếp trang Quản trị mà chưa nhập PIN */
+.admin-lock-box {
+  max-width: 520px;
+  margin: 48px auto;
+  background: var(--mau-the);
+  border: 1px solid var(--mau-vien);
+  border-radius: var(--bo-goc);
+  padding: 32px 24px;
+  text-align: center;
+  box-shadow: var(--bong-nhe);
+}
+
+/* Nút đăng nhập quản trị kín đáo ở chân trang */
+.footer-admin-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: rgba(255, 255, 255, 0.72);
+  font-family: var(--font-noi-dung);
+  font-size: 13px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.footer-admin-btn:hover {
+  color: #f3c89c;
+}
+
+/* ----------------------------------------------------------------------------
    14. GIAO DIỆN ĐÁP ỨNG CHO ĐIỆN THOẠI & MÁY TÍNH BẢNG (RESPONSIVE)
    ---------------------------------------------------------------------------- */
 @media (max-width: 960px) {
@@ -1389,6 +1467,7 @@ main {
    15. CHẾ ĐỘ IN ẤN KHỔ A4 CHO XƯỞNG TEM MÃ QR (@media print)
    ---------------------------------------------------------------------------- */
 @media print {
+  .admin-bar,
   .site-header,
   .mobile-bottom-nav,
   .site-footer,

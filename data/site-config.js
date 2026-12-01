@@ -11,8 +11,13 @@ window.SITE_CONFIG = {
   phuDeDuAn: "Số hóa tri thức nghề truyền thống và quảng bá sản phẩm thủ công địa phương",
   donViThucHien: "Trường Tiểu học và THCS Nam Động",
   diaPhuong: "Xã Thiên Phủ",
-  phienBan: "v1.0.0 (Giai đoạn 1 - Quảng bá & Số hóa)",
+  phienBan: "v1.1.0 (Bản Người dùng & Chế độ Quản trị)",
   namThucHien: "2026",
+
+  // Mã PIN để bật chế độ Quản trị (hiện mục Thêm ảnh, Xưởng mã QR, Dán thử video)
+  // Khách xem thông thường sẽ luôn thấy giao diện sạch đẹp của Người dùng cuối.
+  // Bạn có thể đổi mã PIN tùy ý ngay tại đây (hoặc mở nhanh bằng đuôi ?admin=1).
+  maPinQuanTri: "namdong2026",
 
   // Cấu hình tâm bản đồ mặc định (khu vực xã Thiên Phủ - Nam Động)
   // Lưu ý: Khi đã có tọa độ khảo sát thực tế, có thể đổi lại lat/lng cho chuẩn tâm xã

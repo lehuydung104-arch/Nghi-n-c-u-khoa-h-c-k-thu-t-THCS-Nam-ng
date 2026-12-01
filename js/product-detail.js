@@ -15,9 +15,7 @@ var danhSachAnhHienTai = [];
    Nhiệm vụ: Tìm đúng sản phẩm theo ?id=... trên URL và hiển thị toàn bộ thông tin.
    ---------------------------------------------------------------------------- */
 function khoiTaoTrangChiTiet() {
-  veThanhDieuHuong("products");
-  veChanTrang();
-  khoiTaoTienIchChung();
+  khoiTaoKhungTrang("products");
 
   // Lấy mã sản phẩm trên URL; nếu không truyền thì mặc định mở sản phẩm đầu tiên
   var maSp = layThamSoUrl("id");
@@ -101,7 +99,7 @@ function veNoiDungChiTiet(sp) {
     // Cột trái: Bộ sưu tập ảnh
     "<div>" +
     htmlBoSuuTap +
-    '<div style="margin-top:12px;">' +
+    '<div class="chi-admin" style="margin-top:12px;">' +
     '<a class="btn btn-soft btn-sm" href="media-manager.html?target=' + encodeURIComponent(khoaAnhSp) + '">📷 Thêm / Quản lý ảnh sản phẩm này</a>' +
     "</div>" +
     "</div>" +
@@ -133,10 +131,10 @@ function veNoiDungChiTiet(sp) {
     '<div id="ma-qr-san-pham" class="qr-canvas-holder"></div>' +
     '<div style="flex:1; min-width:180px;">' +
     '<strong style="display:block; margin-bottom:4px;">Mã QR truy xuất sản phẩm này</strong>' +
-    '<p style="font-size:13px; color:var(--mau-chu-phu); margin-bottom:10px;">In mã này dán lên sản phẩm thật để người xem quét bằng điện thoại.</p>' +
+    '<p style="font-size:13px; color:var(--mau-chu-phu); margin-bottom:10px;">Quét hoặc tải mã QR này để chia sẻ nhanh thông tin nguồn gốc sản phẩm.</p>' +
     '<div style="display:flex; flex-wrap:wrap; gap:8px;">' +
-    '<button type="button" class="btn btn-primary btn-sm" onclick="taiAnhQrSanPham(\'' + escapeHtml(sp.id) + '\')">⬇️ Tải ảnh QR</button>' +
-    '<a class="btn btn-outline btn-sm" href="qr-studio.html">🖨️ Mở xưởng in tem A4</a>' +
+    '<button type="button" class="btn btn-primary btn-sm" onclick="taiAnhQrTuKhung(\'ma-qr-san-pham\', \'QR_' + escapeHtml(sp.id) + '.png\')">⬇️ Tải ảnh QR</button>' +
+    '<a class="btn btn-outline btn-sm chi-admin" href="qr-studio.html">🖨️ Mở xưởng in tem A4</a>' +
     "</div>" +
     "</div>" +
     "</div>" +
@@ -209,8 +207,9 @@ function phongToAnhChinh() {
 }
 
 /* ----------------------------------------------------------------------------
-   HÀM 4: taoMaQrChoTrang() & taiAnhQrSanPham(maSp)
-   Nhiệm vụ: Sinh mã QR từ địa chỉ trang hiện tại và hỗ trợ tải về dạng PNG.
+   HÀM 4: taoMaQrChoTrang()
+   Nhiệm vụ: Sinh mã QR từ địa chỉ trang hiện tại (nút tải dùng hàm chung
+             taiAnhQrTuKhung từ js/common.js).
    ---------------------------------------------------------------------------- */
 function taoMaQrChoTrang() {
   var khungQr = document.getElementById("ma-qr-san-pham");
@@ -224,23 +223,6 @@ function taoMaQrChoTrang() {
     colorDark: "#1f412b",
     colorLight: "#ffffff"
   });
-}
-
-function taiAnhQrSanPham(maSp) {
-  var canvas = document.querySelector("#ma-qr-san-pham canvas");
-  var img = document.querySelector("#ma-qr-san-pham img");
-  var duLieuAnh = canvas ? canvas.toDataURL("image/png") : img ? img.src : "";
-
-  if (!duLieuAnh) {
-    hienThongBao("Không thể tạo tệp ảnh QR.");
-    return;
-  }
-
-  var linkTai = document.createElement("a");
-  linkTai.href = duLieuAnh;
-  linkTai.download = "QR_" + maSp + ".png";
-  linkTai.click();
-  hienThongBao("Đã tải ảnh mã QR về máy!");
 }
 
 /* ----------------------------------------------------------------------------

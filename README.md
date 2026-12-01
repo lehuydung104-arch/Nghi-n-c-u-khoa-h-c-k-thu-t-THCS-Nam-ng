@@ -1,9 +1,13 @@
-# Bản Đồ Ký Ức Quê Hương – WebApp (Phiên bản v1.0.0)
+# Bản Đồ Ký Ức Quê Hương – WebApp (Phiên bản v1.1.0)
 
 **Đơn vị:** Trường Tiểu học và THCS Nam Động – Xã Thiên Phủ  
-**Giai đoạn hiện tại:** Giai đoạn 1 – Số hóa tri thức 2 nhóm nghề truyền thống, Bản đồ số tương tác, Quảng bá sản phẩm & Mã QR truy xuất nguồn gốc *(chưa bật chức năng mua hàng)*.
+**Giai đoạn hiện tại:** Giai đoạn 1 – Số hóa tri thức 2 nhóm nghề truyền thống, Bản đồ số tương tác, Video quảng bá & Mã QR truy xuất nguồn gốc *(chưa bật chức năng mua hàng)*.
 
-## 1. Cách mở xem ngay trên máy tính
+## 1. Phân tách Chế độ Người dùng cuối & Quản trị (Admin)
+- **Mặc định (Người dùng cuối):** Hiển thị giao diện sạch đẹp gồm 5 mục (*Trang chủ, Bản đồ số, Tri thức nghề, Sản phẩm, Giới thiệu*), ẩn toàn bộ công cụ biên tập.
+- **Mở chế độ Quản trị (Admin):** Bấm dòng **🔐 Quản trị nội dung** ở cuối chân trang rồi nhập mã PIN mặc định **`namdong2026`** *(đổi được trong `data/site-config.js`)*, hoặc thêm đuôi **`?admin=1`** vào đường dẫn trang web. Khi bật Admin sẽ hiện thêm **Quản lý ảnh**, **Xưởng in tem QR A4**, nút đổi ảnh bìa và dán thử video.
+
+## 2. Cách mở xem ngay trên máy tính
 - Mở thư mục `webapp/` và **nháy đúp vào tệp `index.html`** bằng trình duyệt Chrome hoặc Microsoft Edge.
 - Không cần cài đặt phần mềm lập trình hay máy chủ vẫn chạy đầy đủ tất cả các trang! *(Lưu ý: cần kết nối mạng để tải nền bản đồ Leaflet và phông chữ tiếng Việt đẹp hơn.)*
 

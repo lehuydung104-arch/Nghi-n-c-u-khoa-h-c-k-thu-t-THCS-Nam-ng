@@ -267,9 +267,10 @@ function nhapTepSaoLuuAnh(suKien) {
    Nhiệm vụ: Khởi chạy trang và gắn sự kiện cho các nút bấm.
    ---------------------------------------------------------------------------- */
 function khoiTaoTrangQuanLyAnh() {
-  veThanhDieuHuong("media");
-  veChanTrang();
-  khoiTaoTienIchChung();
+  khoiTaoKhungTrang("media");
+
+  // Chỉ cho phép mở trang Quản lý ảnh khi đang ở chế độ Quản trị (Admin)
+  if (!yeuCauQuyenQuanTri("Quản lý & Thêm ảnh tư liệu")) return;
 
   taoDanhSachTatCaMucAnh();
   doDuLieuVaoOChonMuc();

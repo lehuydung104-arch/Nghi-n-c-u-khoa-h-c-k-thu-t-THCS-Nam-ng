@@ -9,9 +9,10 @@
    Nhiệm vụ: Tự lấy đường dẫn gốc hiện tại điền vào ô nhập và vẽ lưới tem QR.
    ---------------------------------------------------------------------------- */
 function khoiTaoXuongQr() {
-  veThanhDieuHuong("qr");
-  veChanTrang();
-  khoiTaoTienIchChung();
+  khoiTaoKhungTrang("qr");
+
+  // Chỉ cho phép mở Xưởng in tem QR khi đang ở chế độ Quản trị (Admin)
+  if (!yeuCauQuyenQuanTri("Xưởng tạo & in tem mã QR")) return;
 
   // Tự động xác định thư mục gốc của trang hiện tại (bỏ phần qr-studio.html ở cuối)
   var duongDanMacDinh = window.location.href.replace(/[^/]*$/, "");
@@ -63,7 +64,7 @@ function veTatCaTemQr(duongDanGoc) {
       "</div>" +
       '<div style="font-size:11.5px; color:var(--mau-diem-nhan-dam); font-weight:600;">Quét mã QR để xem nguồn gốc &amp; câu chuyện nghề</div>' +
       '<div class="no-print" style="display:flex; gap:8px; margin-top:6px;">' +
-      '<button type="button" class="btn btn-soft btn-sm" onclick="taiTemQrTheoMa(\'' + escapeHtml(sp.id) + '\')">⬇️ Tải ảnh QR</button>' +
+      '<button type="button" class="btn btn-soft btn-sm" onclick="taiAnhQrTuKhung(\'qr-item-' + escapeHtml(sp.id) + '\', \'Tem_QR_' + escapeHtml(sp.id) + '.png\')">⬇️ Tải ảnh QR</button>' +
       '<a class="btn btn-outline btn-sm" href="product-detail.html?id=' + encodeURIComponent(sp.id) + '">Mở trang</a>' +
       "</div>";
 
@@ -81,30 +82,6 @@ function veTatCaTemQr(duongDanGoc) {
       });
     }
   });
-}
-
-/* ----------------------------------------------------------------------------
-   HÀM 3: taiTemQrTheoMa(maSp)
-   Nhiệm vụ: Lưu hình ảnh mã QR của 1 sản phẩm về máy dưới dạng tệp PNG.
-   ---------------------------------------------------------------------------- */
-function taiTemQrTheoMa(maSp) {
-  var oQr = document.getElementById("qr-item-" + maSp);
-  if (!oQr) return;
-
-  var canvas = oQr.querySelector("canvas");
-  var img = oQr.querySelector("img");
-  var duLieu = canvas ? canvas.toDataURL("image/png") : img ? img.src : "";
-
-  if (!duLieu) {
-    hienThongBao("Không tìm thấy hình mã QR để tải.");
-    return;
-  }
-
-  var a = document.createElement("a");
-  a.href = duLieu;
-  a.download = "Tem_QR_" + maSp + ".png";
-  a.click();
-  hienThongBao("Đã tải mã QR của " + maSp + "!");
 }
 
 document.addEventListener("DOMContentLoaded", khoiTaoXuongQr);

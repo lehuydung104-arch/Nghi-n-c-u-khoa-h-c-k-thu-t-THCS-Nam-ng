@@ -19,9 +19,7 @@ var danhSachMarkerTheoId = {};
    Nhiệm vụ: Chạy khi trang map.html mở lên; dựng menu, nạp kho ảnh và vẽ bản đồ.
    ---------------------------------------------------------------------------- */
 function khoiTaoTrangBanDo() {
-  veThanhDieuHuong("map");
-  veChanTrang();
-  khoiTaoTienIchChung();
+  khoiTaoKhungTrang("map");
 
   taiKhoAnhNguoiDung().then(function () {
     khoiTaoLeaflet();
@@ -269,7 +267,7 @@ function chonHoNghe(artisanId, phongToBanDo) {
     '<div style="display:flex; flex-wrap:wrap; gap:10px;">' +
     '<a class="btn btn-primary btn-sm" href="' + linkChiDuong + '" target="_blank" rel="noopener">🧭 Mở trên Google Maps</a>' +
     '<a class="btn btn-outline btn-sm" href="crafts.html?nghe=' + encodeURIComponent(ho.craftId) + '">📖 Xem quy trình nghề</a>' +
-    '<a class="btn btn-soft btn-sm" href="media-manager.html?target=' + encodeURIComponent("artisan:" + ho.id) + '">📷 Thêm ảnh hộ này</a>' +
+    '<a class="btn btn-soft btn-sm chi-admin" href="media-manager.html?target=' + encodeURIComponent("artisan:" + ho.id) + '">📷 Thêm ảnh hộ này</a>' +
     "</div>" +
     "</div>" +
     "</div>";

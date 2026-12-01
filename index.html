@@ -45,7 +45,8 @@
               <strong style="font-size:15px;">Nghề truyền thống Nam Động – Thiên Phủ</strong>
               <p style="font-size:13px; color:var(--mau-chu-phu);">Lưu giữ câu chuyện nghề qua hình ảnh, bản đồ số và mã QR</p>
             </div>
-            <a class="btn btn-outline btn-sm" href="media-manager.html?target=site:hero">📷 Đổi ảnh bìa</a>
+            <!-- Nút đổi ảnh bìa chỉ hiện khi bật chế độ Quản trị (Admin) -->
+            <a class="btn btn-outline btn-sm chi-admin" href="media-manager.html?target=site:hero">📷 Đổi ảnh bìa</a>
           </div>
         </div>
       </div>
@@ -56,15 +57,14 @@
       <div class="stats-grid" id="vung-thong-ke"></div>
     </div>
 
-    <!-- 3.5. VIDEO QUẢNG BÁ SẢN PHẨM & NGHỀ TRUYỀN THỐNG (VỊ TRÍ 1) -->
+    <!-- 4. VIDEO QUẢNG BÁ SẢN PHẨM & NGHỀ TRUYỀN THỐNG -->
     <section class="section" id="muc-video-quang-ba" style="padding-bottom:16px; scroll-margin-top:84px;">
       <div class="container">
-        <!-- Nội dung khung video và mô tả được vẽ tự động từ data/site-config.js -->
         <div class="promo-video-card" id="vung-video-quang-ba"></div>
       </div>
     </section>
 
-    <!-- 4. GIỚI THIỆU 2 NHÓM NGHỀ TRUYỀN THỐNG -->
+    <!-- 5. GIỚI THIỆU 2 NHÓM NGHỀ TRUYỀN THỐNG -->
     <section class="section">
       <div class="container">
         <div class="section-header">
@@ -86,7 +86,7 @@
     <!-- Đường ngăn cách họa tiết mắt nan đan lát -->
     <div class="dan-lat-divider"></div>
 
-    <!-- 5. SẢN PHẨM THỦ CÔNG NỔI BẬT -->
+    <!-- 6. SẢN PHẨM THỦ CÔNG NỔI BẬT -->
     <section class="section section-alt">
       <div class="container">
         <div class="section-header">
@@ -105,23 +105,23 @@
       </div>
     </section>
 
-    <!-- 6. LỐI VÀO NHANH CHO 3 CÔNG CỤ HỖ TRỢ DỰ ÁN -->
+    <!-- 7. GIÁ TRỊ & TRẢI NGHIỆM DÀNH CHO NGƯỜI XEM -->
     <section class="section">
       <div class="container">
         <div class="section-header">
           <div>
             <span class="section-kicker">Trải nghiệm nền tảng số</span>
-            <h2>Các tính năng nổi bật của dự án</h2>
+            <h2>Khám phá giá trị nghề quê hương</h2>
           </div>
         </div>
 
         <div class="grid-3">
           <div class="card">
             <div class="card-body">
-              <span class="badge badge-dua">🗺️ Bản đồ số Leaflet</span>
+              <span class="badge badge-dua">🗺️ Bản đồ số tương tác</span>
               <h3 class="card-title">Bản đồ điểm làm nghề</h3>
               <p class="card-desc">
-                Xem vị trí các hộ sản xuất đũa tre và đan lát trên bản đồ đường phố lẫn ảnh vệ tinh, đọc câu chuyện nghề và mở chỉ đường trực tiếp.
+                Xem vị trí các hộ làm đũa tre và đan lát trên bản đồ đường phố lẫn ảnh vệ tinh, đọc câu chuyện nghề và mở chỉ đường trực tiếp.
               </p>
               <a class="btn btn-outline btn-sm" href="map.html">Mở bản đồ ngay</a>
             </div>
@@ -129,23 +129,23 @@
 
           <div class="card">
             <div class="card-body">
-              <span class="badge badge-dan-lat">📱 Mã QR sản phẩm</span>
-              <h3 class="card-title">Xưởng tạo &amp; in tem QR</h3>
+              <span class="badge badge-dan-lat">🎋 Số hóa tri thức</span>
+              <h3 class="card-title">Quy trình chế tác từng bước</h3>
               <p class="card-desc">
-                Tự động sinh mã QR cho từng sản phẩm để in trên khổ A4 và dán trực tiếp lên bó đũa, gùi, rổ, rá khi quảng bá hoặc trưng bày KHKT.
+                Tìm hiểu chi tiết từ khâu chọn tre luồng, chẻ nan, vót đũa cho đến đan gùi, địu, rổ, rá qua hình ảnh và câu chuyện của người thợ.
               </p>
-              <a class="btn btn-outline btn-sm" href="qr-studio.html">Mở xưởng mã QR</a>
+              <a class="btn btn-outline btn-sm" href="crafts.html">Xem kho tri thức</a>
             </div>
           </div>
 
           <div class="card">
             <div class="card-body">
-              <span class="badge badge-neutral">📷 Cập nhật tư liệu</span>
-              <h3 class="card-title">Thêm ảnh linh hoạt</h3>
+              <span class="badge badge-neutral">📱 Hộ chiếu số sản phẩm</span>
+              <h3 class="card-title">Truy xuất nguồn gốc qua QR</h3>
               <p class="card-desc">
-                Chưa có đủ ảnh ngay lúc đầu? Dễ dàng bổ sung ảnh thực tế cho từng bước quy trình, từng sản phẩm và hộ nghề ngay trên trình duyệt.
+                Mỗi sản phẩm thủ công đều có mã QR riêng giúp người xem quét bằng điện thoại để biết rõ ai làm ra, ở đâu và làm như thế nào.
               </p>
-              <a class="btn btn-outline btn-sm" href="media-manager.html">Mở quản lý ảnh</a>
+              <a class="btn btn-outline btn-sm" href="products.html">Khám phá sản phẩm</a>
             </div>
           </div>
         </div>
@@ -153,7 +153,7 @@
     </section>
   </main>
 
-  <!-- 7. CHÂN TRANG & THANH ĐIỀU HƯỚNG DI ĐỘNG -->
+  <!-- 8. CHÂN TRANG & THANH ĐIỀU HƯỚNG DI ĐỘNG -->
   <footer id="footer-chung" class="site-footer"></footer>
   <nav id="mobile-nav-chung" class="mobile-bottom-nav" aria-label="Điều hướng di động"></nav>
 
@@ -165,17 +165,17 @@
   <script src="js/media-store.js"></script>
   <script src="js/common.js"></script>
 
-  <!-- Mã JavaScript riêng của Trang chủ (ngắn gọn, dễ hiểu cho học sinh lớp 9) -->
+  <!-- Mã JavaScript riêng của Trang chủ (gọn gàng, dùng lại hàm chung từ js/common.js) -->
   <script>
+    // Khóa lưu tạm link YouTube xem thử (chỉ dùng khi bật chế độ Quản trị)
+    var KHOA_VIDEO_XEM_THU = "namdong_video_quang_ba_thu";
+
     /* ------------------------------------------------------------------------
        HÀM: khoiTaoTrangChu()
-       Nhiệm vụ: Hiển thị ảnh bìa, số liệu thống kê, 2 nhóm nghề và 6 sản phẩm
-                 nổi bật lên Trang chủ sau khi đọc xong kho ảnh.
+       Nhiệm vụ: Khởi tạo khung trang và hiển thị đủ 5 khu vực động trên Trang chủ.
        ------------------------------------------------------------------------ */
     function khoiTaoTrangChu() {
-      veThanhDieuHuong("index");
-      veChanTrang();
-      khoiTaoTienIchChung();
+      khoiTaoKhungTrang("index");
 
       taiKhoAnhNguoiDung().then(function () {
         hienThiAnhBia();
@@ -186,14 +186,14 @@
       });
     }
 
-    // 1. Hiển thị ảnh bìa quê hương (hoặc khung chờ ảnh nếu chưa có ảnh)
+    // 1. Hiển thị ảnh bìa quê hương (hoặc khung chờ đẹp nếu chưa có ảnh)
     function hienThiAnhBia() {
       var khungBia = document.getElementById("khung-anh-bia");
       var anhNen = document.getElementById("anh-nen-hero");
       var dsAnh = layTatCaAnhCuaMuc("site:hero", window.SITE_CONFIG.anhBiaTrangChu);
 
       if (dsAnh.length > 0) {
-        var anhChinh = dsAnh[dsAnh.length - 1]; // Ưu tiên ảnh mới thêm gần nhất
+        var anhChinh = dsAnh[dsAnh.length - 1];
         khungBia.innerHTML =
           '<img src="' + anhChinh.url + '" alt="Quê hương Nam Động – Thiên Phủ" data-caption="' +
           escapeHtml(anhChinh.caption || window.SITE_CONFIG.moTaAnhBia) +
@@ -202,237 +202,108 @@
         anhNen.style.display = "block";
       } else {
         khungBia.innerHTML = taoKhungChoAnh(
-          "Ảnh phong cảnh Nam Động – Thiên Phủ",
-          "Chưa có ảnh bìa. Bấm nút bên dưới để thêm ảnh quê hương hoặc rừng tre luồng.",
+          "Quê hương Nam Động – Thiên Phủ",
+          "Bấm nút Đổi ảnh bìa để thêm ảnh phong cảnh hoặc rừng tre luồng.",
           "site:hero"
         );
       }
     }
 
-    // 2. Tự động đếm số liệu từ 3 tệp dữ liệu
+    // 2. Tự động đếm số liệu thống kê từ 3 tệp dữ liệu
     function hienThiThongKe() {
-      var soNhomNghe = (window.DATA_CRAFTS || []).length;
-      var soHoNghe = (window.DATA_ARTISANS || []).length;
-      var soSanPham = (window.DATA_PRODUCTS || []).length;
-
-      // Đếm tổng số bước quy trình đã số hóa của 2 nhóm nghề
       var tongSoBuoc = 0;
       (window.DATA_CRAFTS || []).forEach(function (nghe) {
         tongSoBuoc += (nghe.quyTrinh || []).length;
       });
 
       document.getElementById("vung-thong-ke").innerHTML =
-        '<div class="stat-card"><div class="stat-number">' + soNhomNghe + '</div><div class="stat-label">Nhóm nghề truyền thống</div></div>' +
+        '<div class="stat-card"><div class="stat-number">' + (window.DATA_CRAFTS || []).length + '</div><div class="stat-label">Nhóm nghề truyền thống</div></div>' +
         '<div class="stat-card"><div class="stat-number">' + tongSoBuoc + '</div><div class="stat-label">Bước quy trình đã số hóa</div></div>' +
-        '<div class="stat-card"><div class="stat-number">' + soHoNghe + '</div><div class="stat-label">Điểm hộ nghề trên bản đồ</div></div>' +
-        '<div class="stat-card"><div class="stat-number">' + soSanPham + '</div><div class="stat-label">Sản phẩm gắn mã QR</div></div>';
+        '<div class="stat-card"><div class="stat-number">' + (window.DATA_ARTISANS || []).length + '</div><div class="stat-label">Điểm hộ nghề trên bản đồ</div></div>' +
+        '<div class="stat-card"><div class="stat-number">' + (window.DATA_PRODUCTS || []).length + '</div><div class="stat-label">Sản phẩm gắn mã QR</div></div>';
     }
 
-    // ========================================================================
-    // 2.5. KHU VỰC VIDEO QUẢNG BÁ SẢN PHẨM TRÊN TRANG CHỦ
-    // ========================================================================
-
-    // Khóa lưu tạm đường dẫn video xem thử trong trình duyệt (localStorage)
-    var KHOA_VIDEO_XEM_THU = "namdong_video_quang_ba_thu";
-
-    /* ------------------------------------------------------------------------
-       HÀM: chuyenLinkYoutubeSangEmbed(duongDan)
-       Nhiệm vụ: Tự động chuyển mọi dạng link YouTube (watch?v=..., youtu.be/...,
-                 shorts/...) sang link nhúng chuẩn để phát được trong <iframe>.
-       Đầu vào: Chuỗi đường dẫn video người dùng dán vào.
-       Kết quả: Link dạng "https://www.youtube.com/embed/MA_VIDEO" hoặc "" nếu
-                không phải link YouTube.
-       ------------------------------------------------------------------------ */
-    function chuyenLinkYoutubeSangEmbed(duongDan) {
-      if (!duongDan) return "";
-      var link = duongDan.trim();
-      var maVideo = "";
-
-      // Dạng 1: https://www.youtube.com/embed/MA_VIDEO
-      if (link.indexOf("youtube.com/embed/") !== -1) {
-        return link;
-      }
-
-      // Dạng 2: https://www.youtube.com/watch?v=MA_VIDEO
-      var khopWatch = link.match(/[?&]v=([a-zA-Z0-9_-]{6,})/);
-      if (khopWatch) {
-        maVideo = khopWatch[1];
-      }
-
-      // Dạng 3: https://youtu.be/MA_VIDEO hoặc https://youtube.com/shorts/MA_VIDEO
-      if (!maVideo) {
-        var khopNgan = link.match(/(?:youtu\.be\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{6,})/);
-        if (khopNgan) {
-          maVideo = khopNgan[1];
-        }
-      }
-
-      if (maVideo) {
-        return "https://www.youtube.com/embed/" + maVideo;
-      }
-      return "";
-    }
-
-    /* ------------------------------------------------------------------------
-       HÀM: taoKhungPhatVideo(duongDan, tieuDe, dangDungLinkThu)
-       Nhiệm vụ: Tạo mã HTML khung phát video tương ứng:
-                 - Link YouTube -> phát bằng <iframe>
-                 - Tệp .mp4/.webm -> phát bằng thẻ <video controls>
-                 - Để trống -> hiển thị khung chờ đẹp và nút dán thử link
-       ------------------------------------------------------------------------ */
-    function taoKhungPhatVideo(duongDan, tieuDe, dangDungLinkThu) {
-      var link = (duongDan || "").trim();
-
-      // Trường hợp chưa có video: hiển thị khung chờ gọn đẹp
-      if (link === "") {
-        return (
-          '<div class="video-placeholder">' +
-          '<div class="video-play-badge">▶</div>' +
-          '<strong style="font-size:16px; color:var(--mau-chu-chinh);">Video quảng bá sản phẩm đang chờ cập nhật</strong>' +
-          '<p style="font-size:13.5px; max-width:420px;">' +
-          'Chỉ cần dán link YouTube vào mục <code>videoQuangBaTrangChu</code> trong tệp <code>data/site-config.js</code> để hiển thị cố định cho mọi người.' +
-          "</p>" +
-          '<button type="button" class="btn btn-outline btn-sm" onclick="danThuLinkVideo()">🔗 Dán link YouTube xem thử ngay</button>' +
-          "</div>"
-        );
-      }
-
-      var linkYoutubeEmbed = chuyenLinkYoutubeSangEmbed(link);
-      var khungPhat = "";
-
-      if (linkYoutubeEmbed !== "") {
-        // Phát video nhúng từ YouTube (nhẹ, chạy mượt trên điện thoại 4G)
-        khungPhat =
-          '<div class="video-box">' +
-          '<iframe src="' + escapeHtml(linkYoutubeEmbed) + '" title="' + escapeHtml(tieuDe) + '" ' +
-          'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>' +
-          "</div>";
-      } else {
-        // Phát tệp video MP4/WebM trực tiếp
-        khungPhat =
-          '<div class="video-box">' +
-          '<video controls preload="metadata">' +
-          '<source src="' + escapeHtml(link) + '" type="video/mp4">' +
-          "Trình duyệt của bạn không hỗ trợ phát video trực tiếp." +
-          "</video>" +
-          "</div>";
-      }
-
-      // Nếu đang phát link xem thử trên máy cá nhân, hiện thanh nhắc nhỏ kèm nút đổi/xóa
-      if (dangDungLinkThu) {
-        khungPhat +=
-          '<div class="video-preview-bar">' +
-          "<span>💡 Đang phát link xem thử trên máy bạn (chưa lưu cố định lên mạng).</span>" +
-          '<div style="display:flex; gap:8px;">' +
-          '<button type="button" class="btn btn-outline btn-sm" onclick="danThuLinkVideo()">Đổi link thử</button>' +
-          '<button type="button" class="btn btn-soft btn-sm" onclick="xoaLinkVideoThu()">Xóa</button>' +
-          "</div>" +
-          "</div>";
-      }
-
-      return khungPhat;
-    }
-
-    /* ------------------------------------------------------------------------
-       HÀM: hienThiVideoQuangBa()
-       Nhiệm vụ: Đọc cấu hình từ data/site-config.js (kết hợp link xem thử nếu có)
-                 và vẽ toàn bộ khối Video quảng bá 2 cột lên Trang chủ.
-       ------------------------------------------------------------------------ */
+    // 3. Hiển thị khối Video quảng bá sản phẩm (dùng chung hàm taoKhungVideo từ js/common.js)
     function hienThiVideoQuangBa() {
       var vung = document.getElementById("vung-video-quang-ba");
       if (!vung) return;
 
       var cauHinh = window.SITE_CONFIG.videoQuangBaTrangChu || {};
       var duongDanCoDinh = (cauHinh.duongDan || "").trim();
-      var duongDanXemThu = "";
+      var duongDanThu = "";
 
-      try {
-        duongDanXemThu = (localStorage.getItem(KHOA_VIDEO_XEM_THU) || "").trim();
-      } catch (e) {
-        duongDanXemThu = "";
+      // Chỉ đọc link xem thử khi đang bật chế độ Quản trị
+      if (laCheDoQuanTri()) {
+        try { duongDanThu = (localStorage.getItem(KHOA_VIDEO_XEM_THU) || "").trim(); } catch (e) {}
       }
 
-      // Ưu tiên link cố định trong site-config.js; nếu trống thì dùng link xem thử (nếu có)
-      var dangDungLinkThu = duongDanCoDinh === "" && duongDanXemThu !== "";
-      var linkHienThi = duongDanCoDinh !== "" ? duongDanCoDinh : duongDanXemThu;
+      var dangDungLinkThu = duongDanCoDinh === "" && duongDanThu !== "";
+      var linkHienThi = duongDanCoDinh !== "" ? duongDanCoDinh : duongDanThu;
 
-      // Tạo danh sách các điểm nổi bật
+      var nutAdmin = '<button type="button" class="btn btn-outline btn-sm" onclick="danThuLinkVideo()">🔗 Dán link YouTube xem thử ngay</button>';
+      var khungVideo = taoKhungVideo(
+        linkHienThi,
+        "Video quảng bá sản phẩm đang được hoàn thiện",
+        "Thước phim giới thiệu sản phẩm thủ công Nam Động – Thiên Phủ sẽ sớm được đăng tải tại đây.",
+        nutAdmin
+      );
+
+      if (dangDungLinkThu) {
+        khungVideo +=
+          '<div class="video-preview-bar">' +
+          "<span>💡 Đang phát link xem thử trên máy bạn (chưa lưu cố định).</span>" +
+          '<div style="display:flex; gap:8px;">' +
+          '<button type="button" class="btn btn-outline btn-sm" onclick="danThuLinkVideo()">Đổi link</button>' +
+          '<button type="button" class="btn btn-soft btn-sm" onclick="xoaLinkVideoThu()">Xóa</button>' +
+          "</div></div>";
+      }
+
       var htmlDiemNoiBat = '<ul class="promo-video-highlights">';
       (cauHinh.diemNoiBat || []).forEach(function (muc) {
-        htmlDiemNoiBat += '<li><span>🌿</span><span>' + escapeHtml(muc) + "</span></li>";
+        htmlDiemNoiBat += "<li><span>🌿</span><span>" + escapeHtml(muc) + "</span></li>";
       });
       htmlDiemNoiBat += "</ul>";
 
       vung.innerHTML =
         '<div class="promo-video-grid">' +
-        // Cột trái: Khung phát video 16:9
-        "<div>" +
-        taoKhungPhatVideo(linkHienThi, cauHinh.tieuDe || "Video quảng bá sản phẩm Nam Động", dangDungLinkThu) +
-        "</div>" +
-        // Cột phải: Tiêu đề, mô tả ngắn, điểm nổi bật và nút hành động
+        "<div>" + khungVideo + "</div>" +
         '<div class="promo-video-info">' +
-        '<div>' +
-        '<span class="section-kicker">🎬 Phim quảng bá sản phẩm địa phương</span>' +
-        '<h2 style="font-size:clamp(22px, 2.4vw, 28px); margin-top:4px;">' +
-        escapeHtml(cauHinh.tieuDe || "Thước phim giới thiệu sản phẩm thủ công Nam Động") +
-        "</h2>" +
-        "</div>" +
-        '<p style="color:var(--mau-chu-phu); font-size:14.5px;">' +
-        escapeHtml(cauHinh.moTa || "") +
-        "</p>" +
+        '<div><span class="section-kicker">🎬 Phim quảng bá sản phẩm địa phương</span>' +
+        '<h2 style="font-size:clamp(22px, 2.4vw, 28px); margin-top:4px;">' + escapeHtml(cauHinh.tieuDe || "") + "</h2></div>" +
+        '<p style="color:var(--mau-chu-phu); font-size:14.5px;">' + escapeHtml(cauHinh.moTa || "") + "</p>" +
         htmlDiemNoiBat +
-        '<div style="font-size:13px; color:var(--mau-chu-phu);">⏱️ Thời lượng: <strong>' +
-        escapeHtml(cauHinh.thoiLuong || "1 – 2 phút") +
-        "</strong></div>" +
+        '<div style="font-size:13px; color:var(--mau-chu-phu);">⏱️ Thời lượng: <strong>' + escapeHtml(cauHinh.thoiLuong || "1 – 2 phút") + "</strong></div>" +
         '<div class="promo-video-actions">' +
         '<a class="btn btn-accent btn-sm" href="products.html">🧺 Khám phá sản phẩm</a>' +
         '<a class="btn btn-outline btn-sm" href="map.html">🗺️ Xem vị trí hộ nghề</a>' +
-        "</div>" +
-        "</div>" +
-        "</div>";
+        "</div></div></div>";
     }
 
-    // Hàm cho phép người dùng dán thử link YouTube trực tiếp trên trình duyệt để xem bố cục
+    // Dán / Xóa link video xem thử (chỉ dùng trong chế độ Quản trị)
     function danThuLinkVideo() {
       var linkCu = "";
-      try {
-        linkCu = localStorage.getItem(KHOA_VIDEO_XEM_THU) || "";
-      } catch (e) {}
-
-      var linkMoi = window.prompt(
-        "Dán đường dẫn video YouTube để xem thử trên trang chủ (VD: https://www.youtube.com/watch?v=...):",
-        linkCu
-      );
-
-      if (linkMoi === null) return; // Người dùng bấm Hủy
-      try {
-        localStorage.setItem(KHOA_VIDEO_XEM_THU, linkMoi.trim());
-      } catch (e) {}
-
+      try { linkCu = localStorage.getItem(KHOA_VIDEO_XEM_THU) || ""; } catch (e) {}
+      var linkMoi = window.prompt("Dán đường dẫn video YouTube để xem thử:", linkCu);
+      if (linkMoi === null) return;
+      try { localStorage.setItem(KHOA_VIDEO_XEM_THU, linkMoi.trim()); } catch (e) {}
       hienThiVideoQuangBa();
-      hienThongBao("Đã cập nhật video xem thử trên trang chủ!");
+      hienThongBao("Đã cập nhật video xem thử!");
     }
 
-    // Hàm xóa link video xem thử để quay lại trạng thái khung chờ mặc định
     function xoaLinkVideoThu() {
-      try {
-        localStorage.removeItem(KHOA_VIDEO_XEM_THU);
-      } catch (e) {}
+      try { localStorage.removeItem(KHOA_VIDEO_XEM_THU); } catch (e) {}
       hienThiVideoQuangBa();
       hienThongBao("Đã xóa link video xem thử.");
     }
 
-    // 3. Hiển thị 2 thẻ nhóm nghề truyền thống
+    // 4. Hiển thị 2 thẻ nhóm nghề truyền thống
     function hienThiHaiNhomNghe() {
-      var vung = document.getElementById("vung-nhom-nghe");
       var html = "";
-
       (window.DATA_CRAFTS || []).forEach(function (nghe) {
         var dsAnh = layTatCaAnhCuaMuc("craft:" + nghe.id, nghe.anhDaiDien);
-        var phanAnh =
-          dsAnh.length > 0
-            ? '<img src="' + dsAnh[dsAnh.length - 1].url + '" alt="' + escapeHtml(nghe.tenNghe) + '">'
-            : taoKhungChoAnh(nghe.tenNghe, "Thêm ảnh đại diện cho nhóm nghề này.", "craft:" + nghe.id);
+        var phanAnh = dsAnh.length > 0
+          ? '<img src="' + dsAnh[dsAnh.length - 1].url + '" alt="' + escapeHtml(nghe.tenNghe) + '">'
+          : taoKhungChoAnh(nghe.tenNghe, "Thêm ảnh đại diện cho nhóm nghề này.", "craft:" + nghe.id);
 
         html +=
           '<article class="card">' +
@@ -444,27 +315,20 @@
           '<div class="card-footer">' +
           '<span style="font-size:13px; color:var(--mau-chu-phu);">' + nghe.quyTrinh.length + " công đoạn chế tác</span>" +
           '<a class="btn btn-primary btn-sm" href="crafts.html?nghe=' + encodeURIComponent(nghe.id) + '">Tìm hiểu quy trình →</a>' +
-          "</div>" +
-          "</div>" +
-          "</article>";
+          "</div></div></article>";
       });
-
-      vung.innerHTML = html;
+      document.getElementById("vung-nhom-nghe").innerHTML = html;
     }
 
-    // 4. Hiển thị tối đa 6 sản phẩm nổi bật
+    // 5. Hiển thị tối đa 6 sản phẩm nổi bật
     function hienThiSanPhamNoiBat() {
-      var vung = document.getElementById("vung-san-pham-noi-bat");
-      var dsSanPham = (window.DATA_PRODUCTS || []).slice(0, 6);
       var html = "";
-
-      dsSanPham.forEach(function (sp) {
+      (window.DATA_PRODUCTS || []).slice(0, 6).forEach(function (sp) {
         var ngheNhan = timNgheNhanTheoId(sp.artisanId);
         var dsAnh = layTatCaAnhCuaMuc("product:" + sp.id, sp.images);
-        var phanAnh =
-          dsAnh.length > 0
-            ? '<img src="' + dsAnh[0].url + '" alt="' + escapeHtml(sp.tenSanPham) + '">'
-            : taoKhungChoAnh(sp.tenSanPham, "Chưa có ảnh sản phẩm.", "product:" + sp.id);
+        var phanAnh = dsAnh.length > 0
+          ? '<img src="' + dsAnh[0].url + '" alt="' + escapeHtml(sp.tenSanPham) + '">'
+          : taoKhungChoAnh(sp.tenSanPham, "Chưa có ảnh sản phẩm.", "product:" + sp.id);
 
         html +=
           '<article class="card">' +
@@ -473,21 +337,15 @@
           taoNhanNghe(sp.craftId) +
           '<h3 class="card-title">' + escapeHtml(sp.tenSanPham) + "</h3>" +
           '<p class="card-desc">' + escapeHtml(sp.moTaNgan) + "</p>" +
-          '<div style="font-size:13px; color:var(--mau-chu-phu);">📍 ' +
-          escapeHtml(ngheNhan ? ngheNhan.thonBan : "Xã Thiên Phủ") +
-          "</div>" +
+          '<div style="font-size:13px; color:var(--mau-chu-phu);">📍 ' + escapeHtml(ngheNhan ? ngheNhan.thonBan : "Xã Thiên Phủ") + "</div>" +
           '<div class="card-footer">' +
           '<strong style="color:var(--mau-diem-nhan-dam); font-size:14px;">' + escapeHtml(sp.giaThamKhao) + "</strong>" +
           '<a class="btn btn-outline btn-sm" href="product-detail.html?id=' + encodeURIComponent(sp.id) + '">Xem chi tiết</a>' +
-          "</div>" +
-          "</div>" +
-          "</article>";
+          "</div></div></article>";
       });
-
-      vung.innerHTML = html;
+      document.getElementById("vung-san-pham-noi-bat").innerHTML = html;
     }
 
-    // Chạy hàm khởi tạo khi trang tải xong
     document.addEventListener("DOMContentLoaded", khoiTaoTrangChu);
   </script>
 </body>
