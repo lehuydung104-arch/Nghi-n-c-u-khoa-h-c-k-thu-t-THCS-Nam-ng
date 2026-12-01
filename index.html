@@ -31,6 +31,7 @@
           </p>
           <div class="hero-actions">
             <a class="btn btn-accent" href="map.html">🗺️ Mở Bản đồ ký ức</a>
+            <a class="btn btn-soft" href="#muc-video-quang-ba">▶ Xem video giới thiệu</a>
             <a class="btn btn-soft" href="crafts.html">🎋 Khám phá 2 nhóm nghề</a>
             <a class="btn btn-soft" href="products.html">🧺 Xem sản phẩm thủ công</a>
           </div>
@@ -54,6 +55,14 @@
     <div class="container">
       <div class="stats-grid" id="vung-thong-ke"></div>
     </div>
+
+    <!-- 3.5. VIDEO QUẢNG BÁ SẢN PHẨM & NGHỀ TRUYỀN THỐNG (VỊ TRÍ 1) -->
+    <section class="section" id="muc-video-quang-ba" style="padding-bottom:16px; scroll-margin-top:84px;">
+      <div class="container">
+        <!-- Nội dung khung video và mô tả được vẽ tự động từ data/site-config.js -->
+        <div class="promo-video-card" id="vung-video-quang-ba"></div>
+      </div>
+    </section>
 
     <!-- 4. GIỚI THIỆU 2 NHÓM NGHỀ TRUYỀN THỐNG -->
     <section class="section">
@@ -171,6 +180,7 @@
       taiKhoAnhNguoiDung().then(function () {
         hienThiAnhBia();
         hienThiThongKe();
+        hienThiVideoQuangBa();
         hienThiHaiNhomNghe();
         hienThiSanPhamNoiBat();
       });
@@ -216,6 +226,200 @@
         '<div class="stat-card"><div class="stat-number">' + tongSoBuoc + '</div><div class="stat-label">Bước quy trình đã số hóa</div></div>' +
         '<div class="stat-card"><div class="stat-number">' + soHoNghe + '</div><div class="stat-label">Điểm hộ nghề trên bản đồ</div></div>' +
         '<div class="stat-card"><div class="stat-number">' + soSanPham + '</div><div class="stat-label">Sản phẩm gắn mã QR</div></div>';
+    }
+
+    // ========================================================================
+    // 2.5. KHU VỰC VIDEO QUẢNG BÁ SẢN PHẨM TRÊN TRANG CHỦ
+    // ========================================================================
+
+    // Khóa lưu tạm đường dẫn video xem thử trong trình duyệt (localStorage)
+    var KHOA_VIDEO_XEM_THU = "namdong_video_quang_ba_thu";
+
+    /* ------------------------------------------------------------------------
+       HÀM: chuyenLinkYoutubeSangEmbed(duongDan)
+       Nhiệm vụ: Tự động chuyển mọi dạng link YouTube (watch?v=..., youtu.be/...,
+                 shorts/...) sang link nhúng chuẩn để phát được trong <iframe>.
+       Đầu vào: Chuỗi đường dẫn video người dùng dán vào.
+       Kết quả: Link dạng "https://www.youtube.com/embed/MA_VIDEO" hoặc "" nếu
+                không phải link YouTube.
+       ------------------------------------------------------------------------ */
+    function chuyenLinkYoutubeSangEmbed(duongDan) {
+      if (!duongDan) return "";
+      var link = duongDan.trim();
+      var maVideo = "";
+
+      // Dạng 1: https://www.youtube.com/embed/MA_VIDEO
+      if (link.indexOf("youtube.com/embed/") !== -1) {
+        return link;
+      }
+
+      // Dạng 2: https://www.youtube.com/watch?v=MA_VIDEO
+      var khopWatch = link.match(/[?&]v=([a-zA-Z0-9_-]{6,})/);
+      if (khopWatch) {
+        maVideo = khopWatch[1];
+      }
+
+      // Dạng 3: https://youtu.be/MA_VIDEO hoặc https://youtube.com/shorts/MA_VIDEO
+      if (!maVideo) {
+        var khopNgan = link.match(/(?:youtu\.be\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{6,})/);
+        if (khopNgan) {
+          maVideo = khopNgan[1];
+        }
+      }
+
+      if (maVideo) {
+        return "https://www.youtube.com/embed/" + maVideo;
+      }
+      return "";
+    }
+
+    /* ------------------------------------------------------------------------
+       HÀM: taoKhungPhatVideo(duongDan, tieuDe, dangDungLinkThu)
+       Nhiệm vụ: Tạo mã HTML khung phát video tương ứng:
+                 - Link YouTube -> phát bằng <iframe>
+                 - Tệp .mp4/.webm -> phát bằng thẻ <video controls>
+                 - Để trống -> hiển thị khung chờ đẹp và nút dán thử link
+       ------------------------------------------------------------------------ */
+    function taoKhungPhatVideo(duongDan, tieuDe, dangDungLinkThu) {
+      var link = (duongDan || "").trim();
+
+      // Trường hợp chưa có video: hiển thị khung chờ gọn đẹp
+      if (link === "") {
+        return (
+          '<div class="video-placeholder">' +
+          '<div class="video-play-badge">▶</div>' +
+          '<strong style="font-size:16px; color:var(--mau-chu-chinh);">Video quảng bá sản phẩm đang chờ cập nhật</strong>' +
+          '<p style="font-size:13.5px; max-width:420px;">' +
+          'Chỉ cần dán link YouTube vào mục <code>videoQuangBaTrangChu</code> trong tệp <code>data/site-config.js</code> để hiển thị cố định cho mọi người.' +
+          "</p>" +
+          '<button type="button" class="btn btn-outline btn-sm" onclick="danThuLinkVideo()">🔗 Dán link YouTube xem thử ngay</button>' +
+          "</div>"
+        );
+      }
+
+      var linkYoutubeEmbed = chuyenLinkYoutubeSangEmbed(link);
+      var khungPhat = "";
+
+      if (linkYoutubeEmbed !== "") {
+        // Phát video nhúng từ YouTube (nhẹ, chạy mượt trên điện thoại 4G)
+        khungPhat =
+          '<div class="video-box">' +
+          '<iframe src="' + escapeHtml(linkYoutubeEmbed) + '" title="' + escapeHtml(tieuDe) + '" ' +
+          'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>' +
+          "</div>";
+      } else {
+        // Phát tệp video MP4/WebM trực tiếp
+        khungPhat =
+          '<div class="video-box">' +
+          '<video controls preload="metadata">' +
+          '<source src="' + escapeHtml(link) + '" type="video/mp4">' +
+          "Trình duyệt của bạn không hỗ trợ phát video trực tiếp." +
+          "</video>" +
+          "</div>";
+      }
+
+      // Nếu đang phát link xem thử trên máy cá nhân, hiện thanh nhắc nhỏ kèm nút đổi/xóa
+      if (dangDungLinkThu) {
+        khungPhat +=
+          '<div class="video-preview-bar">' +
+          "<span>💡 Đang phát link xem thử trên máy bạn (chưa lưu cố định lên mạng).</span>" +
+          '<div style="display:flex; gap:8px;">' +
+          '<button type="button" class="btn btn-outline btn-sm" onclick="danThuLinkVideo()">Đổi link thử</button>' +
+          '<button type="button" class="btn btn-soft btn-sm" onclick="xoaLinkVideoThu()">Xóa</button>' +
+          "</div>" +
+          "</div>";
+      }
+
+      return khungPhat;
+    }
+
+    /* ------------------------------------------------------------------------
+       HÀM: hienThiVideoQuangBa()
+       Nhiệm vụ: Đọc cấu hình từ data/site-config.js (kết hợp link xem thử nếu có)
+                 và vẽ toàn bộ khối Video quảng bá 2 cột lên Trang chủ.
+       ------------------------------------------------------------------------ */
+    function hienThiVideoQuangBa() {
+      var vung = document.getElementById("vung-video-quang-ba");
+      if (!vung) return;
+
+      var cauHinh = window.SITE_CONFIG.videoQuangBaTrangChu || {};
+      var duongDanCoDinh = (cauHinh.duongDan || "").trim();
+      var duongDanXemThu = "";
+
+      try {
+        duongDanXemThu = (localStorage.getItem(KHOA_VIDEO_XEM_THU) || "").trim();
+      } catch (e) {
+        duongDanXemThu = "";
+      }
+
+      // Ưu tiên link cố định trong site-config.js; nếu trống thì dùng link xem thử (nếu có)
+      var dangDungLinkThu = duongDanCoDinh === "" && duongDanXemThu !== "";
+      var linkHienThi = duongDanCoDinh !== "" ? duongDanCoDinh : duongDanXemThu;
+
+      // Tạo danh sách các điểm nổi bật
+      var htmlDiemNoiBat = '<ul class="promo-video-highlights">';
+      (cauHinh.diemNoiBat || []).forEach(function (muc) {
+        htmlDiemNoiBat += '<li><span>🌿</span><span>' + escapeHtml(muc) + "</span></li>";
+      });
+      htmlDiemNoiBat += "</ul>";
+
+      vung.innerHTML =
+        '<div class="promo-video-grid">' +
+        // Cột trái: Khung phát video 16:9
+        "<div>" +
+        taoKhungPhatVideo(linkHienThi, cauHinh.tieuDe || "Video quảng bá sản phẩm Nam Động", dangDungLinkThu) +
+        "</div>" +
+        // Cột phải: Tiêu đề, mô tả ngắn, điểm nổi bật và nút hành động
+        '<div class="promo-video-info">' +
+        '<div>' +
+        '<span class="section-kicker">🎬 Phim quảng bá sản phẩm địa phương</span>' +
+        '<h2 style="font-size:clamp(22px, 2.4vw, 28px); margin-top:4px;">' +
+        escapeHtml(cauHinh.tieuDe || "Thước phim giới thiệu sản phẩm thủ công Nam Động") +
+        "</h2>" +
+        "</div>" +
+        '<p style="color:var(--mau-chu-phu); font-size:14.5px;">' +
+        escapeHtml(cauHinh.moTa || "") +
+        "</p>" +
+        htmlDiemNoiBat +
+        '<div style="font-size:13px; color:var(--mau-chu-phu);">⏱️ Thời lượng: <strong>' +
+        escapeHtml(cauHinh.thoiLuong || "1 – 2 phút") +
+        "</strong></div>" +
+        '<div class="promo-video-actions">' +
+        '<a class="btn btn-accent btn-sm" href="products.html">🧺 Khám phá sản phẩm</a>' +
+        '<a class="btn btn-outline btn-sm" href="map.html">🗺️ Xem vị trí hộ nghề</a>' +
+        "</div>" +
+        "</div>" +
+        "</div>";
+    }
+
+    // Hàm cho phép người dùng dán thử link YouTube trực tiếp trên trình duyệt để xem bố cục
+    function danThuLinkVideo() {
+      var linkCu = "";
+      try {
+        linkCu = localStorage.getItem(KHOA_VIDEO_XEM_THU) || "";
+      } catch (e) {}
+
+      var linkMoi = window.prompt(
+        "Dán đường dẫn video YouTube để xem thử trên trang chủ (VD: https://www.youtube.com/watch?v=...):",
+        linkCu
+      );
+
+      if (linkMoi === null) return; // Người dùng bấm Hủy
+      try {
+        localStorage.setItem(KHOA_VIDEO_XEM_THU, linkMoi.trim());
+      } catch (e) {}
+
+      hienThiVideoQuangBa();
+      hienThongBao("Đã cập nhật video xem thử trên trang chủ!");
+    }
+
+    // Hàm xóa link video xem thử để quay lại trạng thái khung chờ mặc định
+    function xoaLinkVideoThu() {
+      try {
+        localStorage.removeItem(KHOA_VIDEO_XEM_THU);
+      } catch (e) {}
+      hienThiVideoQuangBa();
+      hienThongBao("Đã xóa link video xem thử.");
     }
 
     // 3. Hiển thị 2 thẻ nhóm nghề truyền thống

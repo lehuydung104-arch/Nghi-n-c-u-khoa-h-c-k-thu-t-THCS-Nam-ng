@@ -842,7 +842,7 @@ main {
   color: var(--mau-chu-phu);
 }
 
-/* Khung nhúng video */
+/* Khung nhúng video (hỗ trợ cả YouTube iframe và tệp MP4) */
 .video-box {
   position: relative;
   width: 100%;
@@ -853,10 +853,99 @@ main {
   border: 1px solid var(--mau-vien);
 }
 
-.video-box iframe {
+.video-box iframe,
+.video-box video {
   width: 100%;
   height: 100%;
   border: 0;
+  display: block;
+  object-fit: cover;
+}
+
+/* Khu vực Video quảng bá sản phẩm trên Trang chủ (Vị trí 1: dưới Thống kê) */
+.promo-video-card {
+  background: var(--mau-the);
+  border: 1px solid var(--mau-vien);
+  border-radius: var(--bo-goc);
+  padding: 26px;
+  box-shadow: var(--bong-nhe);
+}
+
+.promo-video-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.promo-video-info {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.promo-video-highlights {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 14px;
+  color: var(--mau-chu-chinh);
+}
+
+.promo-video-highlights li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.promo-video-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+/* Khung chờ khi chưa gắn video quảng bá */
+.video-placeholder {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--bo-goc);
+  border: 2px dashed #cbbda7;
+  background: linear-gradient(135deg, #f3ede1 0%, #ebe2d0 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  gap: 10px;
+  color: var(--mau-chu-phu);
+}
+
+.video-play-badge {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: var(--mau-chu-dao);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  padding-left: 4px;
+  box-shadow: 0 8px 20px rgba(45, 90, 61, 0.28);
+}
+
+.video-preview-bar {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--mau-chu-phu);
 }
 
 /* ----------------------------------------------------------------------------
@@ -1210,6 +1299,7 @@ main {
    ---------------------------------------------------------------------------- */
 @media (max-width: 960px) {
   .hero-grid,
+  .promo-video-grid,
   .map-layout,
   .detail-grid,
   .manager-layout,
