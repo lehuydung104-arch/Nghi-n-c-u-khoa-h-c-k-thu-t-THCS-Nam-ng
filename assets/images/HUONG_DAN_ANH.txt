@@ -1,0 +1,2 @@
+Đặt các tệp ảnh thực tế (định dạng .jpg, .png hoặc .webp) vào thư mục này khi bạn muốn lưu cố định ảnh cùng mã nguồn để đăng lên mạng (GitHub Pages / Vercel).
+Ví dụ: assets/images/dua_buoc1.jpg

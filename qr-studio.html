@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xưởng tạo &amp; in tem mã QR – Bản đồ ký ức quê hương</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="header-chung" class="site-header"></header>
+
+  <main>
+    <!-- Dải tiêu đề trang -->
+    <section class="page-banner">
+      <div class="container">
+        <h1>Xưởng tạo &amp; in tem mã QR sản phẩm</h1>
+        <p>
+          Tự động sinh mã QR cho toàn bộ sản phẩm trong tệp <code>data/products.js</code> để in ra giấy A4/decal và dán trực tiếp lên bó đũa, gùi, địu, rổ, rá.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- Bảng cài đặt đường dẫn gốc và nút In A4 (sẽ tự ẩn khi in giấy) -->
+        <div class="info-panel no-print" style="margin-bottom:26px;">
+          <h2 style="font-size:20px; margin-bottom:10px;">Cài đặt đường dẫn khi quét mã QR</h2>
+          <p style="font-size:13.5px; color:var(--mau-chu-phu); margin-bottom:14px;">
+            Khi đăng web lên mạng (GitHub Pages hoặc Vercel), hãy dán đường dẫn gốc vào ô bên dưới (ví dụ: <code>https://namdong.github.io/ban-do-ky-uc/</code>) rồi bấm <strong>Cập nhật mã QR</strong> để điện thoại quét mở được từ mọi nơi.
+          </p>
+
+          <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+            <input
+              type="text"
+              id="o-duong-dan-goc"
+              class="text-input"
+              style="flex:1; min-width:260px;"
+              placeholder="https://ten-mien-cua-ban.github.io/ban-do-ky-uc/"
+            >
+            <button type="button" id="nut-cap-nhat-qr" class="btn btn-primary">🔄 Cập nhật mã QR</button>
+            <button type="button" id="nut-in-a4" class="btn btn-accent">🖨️ In bảng tem nhãn A4</button>
+          </div>
+        </div>
+
+        <!-- Lưới tem nhãn QR của tất cả sản phẩm -->
+        <div id="luoi-tem-qr" class="qr-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer-chung" class="site-footer"></footer>
+  <nav id="mobile-nav-chung" class="mobile-bottom-nav"></nav>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="data/site-config.js"></script>
+  <script src="data/crafts.js"></script>
+  <script src="data/artisans.js"></script>
+  <script src="data/products.js"></script>
+  <script src="js/media-store.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/qr-studio.js"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản lý &amp; Thêm ảnh tư liệu – Bản đồ ký ức quê hương</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="header-chung" class="site-header"></header>
+
+  <main>
+    <!-- Dải tiêu đề trang Quản lý ảnh -->
+    <section class="page-banner">
+      <div class="container">
+        <h1>Quản lý &amp; Thêm ảnh vào từng mục</h1>
+        <p>
+          Bổ sung ảnh thực tế cho từng bước trong quy trình làm đũa, quy trình đan lát, ảnh sản phẩm, ảnh nghệ nhân và ảnh quê hương mà không cần sửa code.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="manager-layout">
+          <!-- Cột trái: Biểu mẫu chọn mục và tải ảnh lên -->
+          <div class="form-box">
+            <h2 style="font-size:20px; margin-bottom:14px;">➕ Thêm ảnh mới</h2>
+
+            <div class="form-group">
+              <label for="chon-muc-anh">1. Chọn mục muốn gắn ảnh:</label>
+              <select id="chon-muc-anh" class="select-input"></select>
+            </div>
+
+            <div class="form-group">
+              <label for="o-chon-tep-anh">2. Chọn 1 hoặc nhiều ảnh từ máy tính / điện thoại:</label>
+              <input
+                type="file"
+                id="o-chon-tep-anh"
+                class="text-input"
+                accept="image/*"
+                multiple
+              >
+              <p style="font-size:12.5px; color:var(--mau-chu-phu); margin-top:6px;">
+                Ảnh sẽ được tự động thu gọn kích thước để hiển thị nhanh và tiết kiệm bộ nhớ.
+              </p>
+            </div>
+
+            <div class="form-group">
+              <label for="o-chu-thich-anh">3. Chú thích ngắn cho ảnh (không bắt buộc):</label>
+              <input
+                type="text"
+                id="o-chu-thich-anh"
+                class="text-input"
+                placeholder="VD: Người thợ đang vót nan giang làm gùi..."
+              >
+            </div>
+
+            <button type="button" id="nut-luu-anh" class="btn btn-primary" style="width:100%;">
+              💾 Lưu ảnh vào mục đã chọn
+            </button>
+
+            <hr style="border:0; border-top:1px solid var(--mau-vien); margin:20px 0;">
+
+            <!-- Công cụ sao lưu và khôi phục kho ảnh giữa các máy -->
+            <h3 style="font-size:16px; margin-bottom:10px;">📦 Sao lưu &amp; Chuyển sang máy khác</h3>
+            <p style="font-size:13px; color:var(--mau-chu-phu); margin-bottom:12px;">
+              Ảnh thêm tại đây được lưu trong trình duyệt của máy hiện tại. Bạn có thể xuất tệp sao lưu để mang sang máy tính khác trình chiếu KHKT.
+            </p>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <button type="button" id="nut-xuat-sao-luu" class="btn btn-outline btn-sm">⬇️ Xuất tệp sao lưu toàn bộ ảnh (.json)</button>
+              <label class="btn btn-soft btn-sm" style="cursor:pointer;">
+                ⬆️ Khôi phục ảnh từ tệp sao lưu (.json)
+                <input type="file" id="o-nhap-sao-luu" accept=".json" style="display:none;">
+              </label>
+              <button type="button" id="nut-xoa-tat-ca" class="btn btn-danger btn-sm">🗑️ Xóa toàn bộ ảnh đã thêm trên máy này</button>
+            </div>
+          </div>
+
+          <!-- Cột phải: Xem danh sách ảnh hiện có của mục đang chọn & tổng quan tất cả ảnh -->
+          <div>
+            <div class="info-panel" style="margin-bottom:22px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+                <div>
+                  <span class="section-kicker">Đang xem mục</span>
+                  <h2 id="tieu-de-muc-dang-chon" style="font-size:21px;">...</h2>
+                </div>
+                <a id="nut-xem-trang-lien-quan" class="btn btn-outline btn-sm" href="index.html">👁️ Xem hiển thị trên web</a>
+              </div>
+
+              <!-- Lưới các ảnh thuộc mục đang chọn -->
+              <div id="luoi-anh-cua-muc" class="media-item-grid"></div>
+            </div>
+
+            <div class="info-panel">
+              <h3 style="font-size:18px; margin-bottom:8px;">📊 Tóm tắt kho ảnh đã thêm trên máy</h3>
+              <p id="thong-ke-kho-anh" style="font-size:14px; color:var(--mau-chu-phu); margin-bottom:12px;"></p>
+              <div class="notice-box">
+                💡 <strong>Mẹo khi đưa WebApp lên mạng (GitHub Pages / Vercel):</strong> Để mọi người quét mã QR ở bất kỳ điện thoại nào cũng thấy ảnh, bạn chỉ cần chép tệp ảnh vào thư mục <code>assets/images/</code> và điền đường dẫn ảnh vào <code>data/crafts.js</code> hoặc <code>data/products.js</code> theo đúng chú thích mẫu sẵn có.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer-chung" class="site-footer"></footer>
+  <nav id="mobile-nav-chung" class="mobile-bottom-nav"></nav>
+
+  <script src="data/site-config.js"></script>
+  <script src="data/crafts.js"></script>
+  <script src="data/artisans.js"></script>
+  <script src="data/products.js"></script>
+  <script src="js/media-store.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/media-manager.js"></script>
+</body>
+</html>

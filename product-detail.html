@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi tiết &amp; Truy xuất nguồn gốc sản phẩm – Bản đồ ký ức quê hương</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Thư viện Leaflet cho bản đồ mini truy xuất nguồn gốc -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="header-chung" class="site-header"></header>
+
+  <main>
+    <section class="section" style="padding-top:26px;">
+      <div class="container">
+        <!-- Đường dẫn quay lại -->
+        <div style="margin-bottom:18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <a class="btn btn-soft btn-sm" href="products.html">← Quay lại danh sách sản phẩm</a>
+          <span class="badge badge-dua">✅ Trang truy xuất nguồn gốc qua mã QR</span>
+        </div>
+
+        <!-- Toàn bộ nội dung chi tiết sản phẩm sẽ được js/product-detail.js vẽ vào đây -->
+        <div id="vung-chi-tiet-san-pham"></div>
+
+        <!-- ==================================================================
+             VỊ TRÍ MỞ RỘNG GIAI ĐOẠN 2 (TẠM HOÃN):
+             Sau này khi kích hoạt chức năng mua hàng, chỉ cần tạo thêm tệp
+             js/order.js và gắn khối Form đặt hàng + mã VietQR vào thẻ bên dưới.
+             ================================================================== -->
+        <div id="vung-mo-rong-dat-hang-gd2"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer-chung" class="site-footer"></footer>
+  <nav id="mobile-nav-chung" class="mobile-bottom-nav"></nav>
+
+  <!-- Nạp thư viện Leaflet (bản đồ mini) & QRCode.js (tạo mã QR) -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <script src="data/site-config.js"></script>
+  <script src="data/crafts.js"></script>
+  <script src="data/artisans.js"></script>
+  <script src="data/products.js"></script>
+  <script src="js/media-store.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/product-detail.js"></script>
+</body>
+</html>

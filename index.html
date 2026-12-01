@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bản đồ ký ức quê hương – Trường Tiểu học và THCS Nam Động</title>
+
+  <!-- Nạp phông chữ tiếng Việt chuẩn: Lora (tiêu đề) và Be Vietnam Pro (nội dung) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Tệp giao diện chính của WebApp -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 1. THANH ĐIỀU HƯỚNG TRÊN CÙNG (Tự động điền bởi js/common.js) -->
+  <header id="header-chung" class="site-header"></header>
+
+  <main>
+    <!-- 2. PHẦN MỞ ĐẦU (HERO) GIỚI THIỆU DỰ ÁN -->
+    <section class="hero">
+      <img id="anh-nen-hero" class="hero-bg-image" alt="" style="display:none;">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-kicker">🌿 Trường Tiểu học và THCS Nam Động • Xã Thiên Phủ</div>
+          <h1>Bản đồ ký ức quê hương</h1>
+          <p class="hero-lead">
+            Nền tảng số lưu giữ tri thức nghề truyền thống (làm đũa tre, luồng và đan lát thủ công),
+            kết nối bản đồ địa lý với mã QR truy xuất nguồn gốc để lan tỏa giá trị bàn tay người thợ địa phương.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-accent" href="map.html">🗺️ Mở Bản đồ ký ức</a>
+            <a class="btn btn-soft" href="crafts.html">🎋 Khám phá 2 nhóm nghề</a>
+            <a class="btn btn-soft" href="products.html">🧺 Xem sản phẩm thủ công</a>
+          </div>
+        </div>
+
+        <!-- Thẻ ảnh đại diện quê hương bên phải -->
+        <div class="hero-card">
+          <div id="khung-anh-bia" class="hero-card-media"></div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+            <div>
+              <strong style="font-size:15px;">Nghề truyền thống Nam Động – Thiên Phủ</strong>
+              <p style="font-size:13px; color:var(--mau-chu-phu);">Lưu giữ câu chuyện nghề qua hình ảnh, bản đồ số và mã QR</p>
+            </div>
+            <a class="btn btn-outline btn-sm" href="media-manager.html?target=site:hero">📷 Đổi ảnh bìa</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CÁC CON SỐ TỔNG QUAN (TỰ ĐỘNG ĐẾM TỪ DỮ LIỆU) -->
+    <div class="container">
+      <div class="stats-grid" id="vung-thong-ke"></div>
+    </div>
+
+    <!-- 4. GIỚI THIỆU 2 NHÓM NGHỀ TRUYỀN THỐNG -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Di sản lao động địa phương</span>
+            <h2>Hai nhóm nghề truyền thống tiêu biểu</h2>
+            <p class="section-subtitle">
+              Tìm hiểu nguồn gốc, nguyên liệu tre luồng mây rừng, quy trình chế tác từng bước và bí quyết của người làm nghề tại xã Thiên Phủ.
+            </p>
+          </div>
+          <a class="btn btn-outline" href="crafts.html">Xem toàn bộ tri thức nghề →</a>
+        </div>
+
+        <!-- Lưới 2 thẻ nhóm nghề (tự sinh từ data/crafts.js) -->
+        <div class="grid-2" id="vung-nhom-nghe"></div>
+      </div>
+    </section>
+
+    <!-- Đường ngăn cách họa tiết mắt nan đan lát -->
+    <div class="dan-lat-divider"></div>
+
+    <!-- 5. SẢN PHẨM THỦ CÔNG NỔI BẬT -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Quảng bá &amp; Truy xuất nguồn gốc</span>
+            <h2>Sản phẩm thủ công địa phương</h2>
+            <p class="section-subtitle">
+              Mỗi sản phẩm đều gắn liền với một câu chuyện nghề, một hộ sản xuất trên bản đồ và một mã QR riêng để tra cứu nhanh bằng điện thoại.
+            </p>
+          </div>
+          <a class="btn btn-primary" href="products.html">Xem tất cả sản phẩm →</a>
+        </div>
+
+        <!-- Lưới sản phẩm nổi bật (tự sinh từ data/products.js) -->
+        <div class="grid-3" id="vung-san-pham-noi-bat"></div>
+      </div>
+    </section>
+
+    <!-- 6. LỐI VÀO NHANH CHO 3 CÔNG CỤ HỖ TRỢ DỰ ÁN -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Trải nghiệm nền tảng số</span>
+            <h2>Các tính năng nổi bật của dự án</h2>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-body">
+              <span class="badge badge-dua">🗺️ Bản đồ số Leaflet</span>
+              <h3 class="card-title">Bản đồ điểm làm nghề</h3>
+              <p class="card-desc">
+                Xem vị trí các hộ sản xuất đũa tre và đan lát trên bản đồ đường phố lẫn ảnh vệ tinh, đọc câu chuyện nghề và mở chỉ đường trực tiếp.
+              </p>
+              <a class="btn btn-outline btn-sm" href="map.html">Mở bản đồ ngay</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-body">
+              <span class="badge badge-dan-lat">📱 Mã QR sản phẩm</span>
+              <h3 class="card-title">Xưởng tạo &amp; in tem QR</h3>
+              <p class="card-desc">
+                Tự động sinh mã QR cho từng sản phẩm để in trên khổ A4 và dán trực tiếp lên bó đũa, gùi, rổ, rá khi quảng bá hoặc trưng bày KHKT.
+              </p>
+              <a class="btn btn-outline btn-sm" href="qr-studio.html">Mở xưởng mã QR</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-body">
+              <span class="badge badge-neutral">📷 Cập nhật tư liệu</span>
+              <h3 class="card-title">Thêm ảnh linh hoạt</h3>
+              <p class="card-desc">
+                Chưa có đủ ảnh ngay lúc đầu? Dễ dàng bổ sung ảnh thực tế cho từng bước quy trình, từng sản phẩm và hộ nghề ngay trên trình duyệt.
+              </p>
+              <a class="btn btn-outline btn-sm" href="media-manager.html">Mở quản lý ảnh</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. CHÂN TRANG & THANH ĐIỀU HƯỚNG DI ĐỘNG -->
+  <footer id="footer-chung" class="site-footer"></footer>
+  <nav id="mobile-nav-chung" class="mobile-bottom-nav" aria-label="Điều hướng di động"></nav>
+
+  <!-- Nạp các tệp dữ liệu và hàm dùng chung -->
+  <script src="data/site-config.js"></script>
+  <script src="data/crafts.js"></script>
+  <script src="data/artisans.js"></script>
+  <script src="data/products.js"></script>
+  <script src="js/media-store.js"></script>
+  <script src="js/common.js"></script>
+
+  <!-- Mã JavaScript riêng của Trang chủ (ngắn gọn, dễ hiểu cho học sinh lớp 9) -->
+  <script>
+    /* ------------------------------------------------------------------------
+       HÀM: khoiTaoTrangChu()
+       Nhiệm vụ: Hiển thị ảnh bìa, số liệu thống kê, 2 nhóm nghề và 6 sản phẩm
+                 nổi bật lên Trang chủ sau khi đọc xong kho ảnh.
+       ------------------------------------------------------------------------ */
+    function khoiTaoTrangChu() {
+      veThanhDieuHuong("index");
+      veChanTrang();
+      khoiTaoTienIchChung();
+
+      taiKhoAnhNguoiDung().then(function () {
+        hienThiAnhBia();
+        hienThiThongKe();
+        hienThiHaiNhomNghe();
+        hienThiSanPhamNoiBat();
+      });
+    }
+
+    // 1. Hiển thị ảnh bìa quê hương (hoặc khung chờ ảnh nếu chưa có ảnh)
+    function hienThiAnhBia() {
+      var khungBia = document.getElementById("khung-anh-bia");
+      var anhNen = document.getElementById("anh-nen-hero");
+      var dsAnh = layTatCaAnhCuaMuc("site:hero", window.SITE_CONFIG.anhBiaTrangChu);
+
+      if (dsAnh.length > 0) {
+        var anhChinh = dsAnh[dsAnh.length - 1]; // Ưu tiên ảnh mới thêm gần nhất
+        khungBia.innerHTML =
+          '<img src="' + anhChinh.url + '" alt="Quê hương Nam Động – Thiên Phủ" data-caption="' +
+          escapeHtml(anhChinh.caption || window.SITE_CONFIG.moTaAnhBia) +
+          '" style="cursor:zoom-in;" onclick="moPhongToTuAnh(this)">';
+        anhNen.src = anhChinh.url;
+        anhNen.style.display = "block";
+      } else {
+        khungBia.innerHTML = taoKhungChoAnh(
+          "Ảnh phong cảnh Nam Động – Thiên Phủ",
+          "Chưa có ảnh bìa. Bấm nút bên dưới để thêm ảnh quê hương hoặc rừng tre luồng.",
+          "site:hero"
+        );
+      }
+    }
+
+    // 2. Tự động đếm số liệu từ 3 tệp dữ liệu
+    function hienThiThongKe() {
+      var soNhomNghe = (window.DATA_CRAFTS || []).length;
+      var soHoNghe = (window.DATA_ARTISANS || []).length;
+      var soSanPham = (window.DATA_PRODUCTS || []).length;
+
+      // Đếm tổng số bước quy trình đã số hóa của 2 nhóm nghề
+      var tongSoBuoc = 0;
+      (window.DATA_CRAFTS || []).forEach(function (nghe) {
+        tongSoBuoc += (nghe.quyTrinh || []).length;
+      });
+
+      document.getElementById("vung-thong-ke").innerHTML =
+        '<div class="stat-card"><div class="stat-number">' + soNhomNghe + '</div><div class="stat-label">Nhóm nghề truyền thống</div></div>' +
+        '<div class="stat-card"><div class="stat-number">' + tongSoBuoc + '</div><div class="stat-label">Bước quy trình đã số hóa</div></div>' +
+        '<div class="stat-card"><div class="stat-number">' + soHoNghe + '</div><div class="stat-label">Điểm hộ nghề trên bản đồ</div></div>' +
+        '<div class="stat-card"><div class="stat-number">' + soSanPham + '</div><div class="stat-label">Sản phẩm gắn mã QR</div></div>';
+    }
+
+    // 3. Hiển thị 2 thẻ nhóm nghề truyền thống
+    function hienThiHaiNhomNghe() {
+      var vung = document.getElementById("vung-nhom-nghe");
+      var html = "";
+
+      (window.DATA_CRAFTS || []).forEach(function (nghe) {
+        var dsAnh = layTatCaAnhCuaMuc("craft:" + nghe.id, nghe.anhDaiDien);
+        var phanAnh =
+          dsAnh.length > 0
+            ? '<img src="' + dsAnh[dsAnh.length - 1].url + '" alt="' + escapeHtml(nghe.tenNghe) + '">'
+            : taoKhungChoAnh(nghe.tenNghe, "Thêm ảnh đại diện cho nhóm nghề này.", "craft:" + nghe.id);
+
+        html +=
+          '<article class="card">' +
+          '<div class="card-media">' + phanAnh + "</div>" +
+          '<div class="card-body">' +
+          taoNhanNghe(nghe.id) +
+          '<h3 class="card-title">' + escapeHtml(nghe.tenNghe) + "</h3>" +
+          '<p class="card-desc">' + escapeHtml(nghe.moTaNgan) + "</p>" +
+          '<div class="card-footer">' +
+          '<span style="font-size:13px; color:var(--mau-chu-phu);">' + nghe.quyTrinh.length + " công đoạn chế tác</span>" +
+          '<a class="btn btn-primary btn-sm" href="crafts.html?nghe=' + encodeURIComponent(nghe.id) + '">Tìm hiểu quy trình →</a>' +
+          "</div>" +
+          "</div>" +
+          "</article>";
+      });
+
+      vung.innerHTML = html;
+    }
+
+    // 4. Hiển thị tối đa 6 sản phẩm nổi bật
+    function hienThiSanPhamNoiBat() {
+      var vung = document.getElementById("vung-san-pham-noi-bat");
+      var dsSanPham = (window.DATA_PRODUCTS || []).slice(0, 6);
+      var html = "";
+
+      dsSanPham.forEach(function (sp) {
+        var ngheNhan = timNgheNhanTheoId(sp.artisanId);
+        var dsAnh = layTatCaAnhCuaMuc("product:" + sp.id, sp.images);
+        var phanAnh =
+          dsAnh.length > 0
+            ? '<img src="' + dsAnh[0].url + '" alt="' + escapeHtml(sp.tenSanPham) + '">'
+            : taoKhungChoAnh(sp.tenSanPham, "Chưa có ảnh sản phẩm.", "product:" + sp.id);
+
+        html +=
+          '<article class="card">' +
+          '<div class="card-media">' + phanAnh + "</div>" +
+          '<div class="card-body">' +
+          taoNhanNghe(sp.craftId) +
+          '<h3 class="card-title">' + escapeHtml(sp.tenSanPham) + "</h3>" +
+          '<p class="card-desc">' + escapeHtml(sp.moTaNgan) + "</p>" +
+          '<div style="font-size:13px; color:var(--mau-chu-phu);">📍 ' +
+          escapeHtml(ngheNhan ? ngheNhan.thonBan : "Xã Thiên Phủ") +
+          "</div>" +
+          '<div class="card-footer">' +
+          '<strong style="color:var(--mau-diem-nhan-dam); font-size:14px;">' + escapeHtml(sp.giaThamKhao) + "</strong>" +
+          '<a class="btn btn-outline btn-sm" href="product-detail.html?id=' + encodeURIComponent(sp.id) + '">Xem chi tiết</a>' +
+          "</div>" +
+          "</div>" +
+          "</article>";
+      });
+
+      vung.innerHTML = html;
+    }
+
+    // Chạy hàm khởi tạo khi trang tải xong
+    document.addEventListener("DOMContentLoaded", khoiTaoTrangChu);
+  </script>
+</body>
+</html>

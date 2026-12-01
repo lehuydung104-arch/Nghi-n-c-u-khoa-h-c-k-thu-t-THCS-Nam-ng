@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giới thiệu dự án – Bản đồ ký ức quê hương</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="header-chung" class="site-header"></header>
+
+  <main>
+    <!-- Dải tiêu đề trang -->
+    <section class="page-banner">
+      <div class="container">
+        <h1>Giới thiệu dự án nghiên cứu KHKT</h1>
+        <p>
+          Đề tài lĩnh vực Công nghệ thông tin do học sinh Trường Tiểu học và THCS Nam Động (xã Thiên Phủ) thực hiện nhằm lưu giữ tri thức nghề truyền thống và quảng bá sản phẩm thủ công địa phương.
+        </p>
+      </div>
+    </section>
+
+    <!-- Nội dung chính -->
+    <section class="section">
+      <div class="container">
+        <div class="grid-2">
+          <!-- Thẻ 1: Mục tiêu & Ý nghĩa -->
+          <div class="info-panel">
+            <span class="section-kicker">Mục tiêu nghiên cứu</span>
+            <h2 style="margin-bottom:12px;">Kết nối ký ức nghề với công nghệ số</h2>
+            <p style="margin-bottom:12px;">
+              Tại xã Thiên Phủ, nghề làm đũa từ tre, luồng và nghề đan lát các sản phẩm như gùi, địu, rổ, rá gắn bó lâu đời với người dân. Tuy nhiên, tri thức nghề chủ yếu truyền miệng và việc quảng bá sản phẩm còn hạn chế.
+            </p>
+            <p>
+              Dự án xây dựng nền tảng web thân thiện trên điện thoại và máy tính, kết hợp <strong>bản đồ số Leaflet</strong>, <strong>kho tư liệu quy trình chế tác</strong> và <strong>hệ thống mã QR</strong> gắn lên sản phẩm thực tế để mọi người dễ dàng tra cứu nguồn gốc và hiểu giá trị văn hóa của từng món đồ thủ công.
+            </p>
+          </div>
+
+          <!-- Thẻ 2: Thông tin đơn vị & Lộ trình phiên bản -->
+          <div class="info-panel">
+            <span class="section-kicker">Thông tin phiên bản</span>
+            <h2 style="margin-bottom:12px;">Đơn vị thực hiện &amp; Lộ trình</h2>
+            <ul class="spec-list">
+              <li><span>Trường học</span><strong>Trường Tiểu học và THCS Nam Động</strong></li>
+              <li><span>Địa phương</span><strong>Xã Thiên Phủ</strong></li>
+              <li><span>Lĩnh vực dự thi</span><strong>Công nghệ thông tin</strong></li>
+              <li><span>Phiên bản hiện tại</span><strong>v1.0.0 (Giai đoạn 1 – Quảng bá)</strong></li>
+              <li><span>Giai đoạn tiếp theo</span><strong>Bổ sung đặt hàng &amp; QR chuyển khoản khi cần</strong></li>
+            </ul>
+            <div class="notice-box" style="margin-top:12px;">
+              💡 <strong>Dễ bảo trì &amp; mở rộng:</strong> Toàn bộ dữ liệu nghề, hộ sản xuất và sản phẩm được tách riêng trong thư mục <code>data/</code>. Học sinh lớp 9 có thể tự cập nhật sản phẩm mới mà không cần sửa mã giao diện.
+            </div>
+          </div>
+        </div>
+
+        <!-- Khu vực ảnh hoạt động khảo sát của nhóm -->
+        <div style="margin-top:36px;">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">Nhật ký thực địa</span>
+              <h2>Hình ảnh hoạt động khảo sát của nhóm</h2>
+            </div>
+            <a class="btn btn-outline btn-sm" href="media-manager.html?target=site:group">📷 Thêm ảnh hoạt động nhóm</a>
+          </div>
+          <div id="vung-anh-nhom" class="grid-3"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer-chung" class="site-footer"></footer>
+  <nav id="mobile-nav-chung" class="mobile-bottom-nav"></nav>
+
+  <script src="data/site-config.js"></script>
+  <script src="data/crafts.js"></script>
+  <script src="data/artisans.js"></script>
+  <script src="data/products.js"></script>
+  <script src="js/media-store.js"></script>
+  <script src="js/common.js"></script>
+
+  <script>
+    // Khởi tạo trang Giới thiệu và hiển thị ảnh hoạt động khảo sát
+    document.addEventListener("DOMContentLoaded", function () {
+      veThanhDieuHuong("about");
+      veChanTrang();
+      khoiTaoTienIchChung();
+
+      taiKhoAnhNguoiDung().then(function () {
+        var vung = document.getElementById("vung-anh-nhom");
+        var dsAnh = layTatCaAnhCuaMuc("site:group", window.SITE_CONFIG.anhHoatDongNhom);
+
+        if (dsAnh.length === 0) {
+          vung.innerHTML =
+            '<div style="grid-column: 1 / -1;">' +
+            taoKhungChoAnh(
+              "Chưa có ảnh hoạt động khảo sát thực tế",
+              "Sau khi đi phỏng vấn nghệ nhân tại các thôn bản, bạn hãy thêm ảnh vào đây để làm phong phú trang giới thiệu.",
+              "site:group"
+            ) +
+            "</div>";
+          return;
+        }
+
+        var html = "";
+        dsAnh.forEach(function (anh) {
+          html +=
+            '<div class="card">' +
+            '<div class="card-media" style="cursor:zoom-in;">' +
+            '<img src="' + anh.url + '" alt="' + escapeHtml(anh.caption || "Ảnh hoạt động") +
+            '" data-caption="' + escapeHtml(anh.caption || "Hoạt động khảo sát thực tế") +
+            '" onclick="moPhongToTuAnh(this)">' +
+            "</div>" +
+            (anh.caption ? '<div class="card-body"><p class="card-desc">' + escapeHtml(anh.caption) + "</p></div>" : "") +
+            "</div>";
+        });
+        vung.innerHTML = html;
+      });
+    });
+  </script>
+</body>
+</html>

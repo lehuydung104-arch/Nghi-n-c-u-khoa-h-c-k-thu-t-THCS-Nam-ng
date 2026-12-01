@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bản đồ số tương tác – Bản đồ ký ức quê hương</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Thư viện bản đồ mã nguồn mở Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="header-chung" class="site-header"></header>
+
+  <main>
+    <!-- Dải tiêu đề trang Bản đồ -->
+    <section class="page-banner">
+      <div class="container">
+        <h1>Bản đồ ký ức nghề truyền thống</h1>
+        <p>
+          Tra cứu vị trí các hộ làm đũa tre, luồng và nghề đan lát tại Nam Động, xã Thiên Phủ. Nhấn vào từng điểm ghim để đọc câu chuyện nghề và xem sản phẩm liên quan.
+        </p>
+      </div>
+    </section>
+
+    <div class="container">
+      <!-- Ghi chú tình trạng dữ liệu tọa độ mẫu -->
+      <div class="notice-box notice-warning" style="margin-top:18px;">
+        📍 <strong>Lưu ý dữ liệu bản đồ:</strong> Các điểm đánh dấu hiện đang sử dụng <em>tọa độ mẫu</em> tại khu vực xã Thiên Phủ – Nam Động để thử nghiệm giao diện. Khi có tọa độ GPS thực địa, bạn chỉ cần cập nhật 2 dòng <code>lat</code> và <code>lng</code> trong tệp <code>data/artisans.js</code>.
+      </div>
+
+      <!-- Bố cục 2 cột: Cột trái là bộ lọc & danh sách hộ nghề, Cột phải là bản đồ Leaflet -->
+      <div class="map-layout">
+        <!-- Cột trái: Tìm kiếm, lọc theo nhóm nghề và danh sách điểm -->
+        <aside class="map-sidebar">
+          <h2 style="font-size:19px; margin-bottom:12px;">Tìm điểm sản xuất</h2>
+
+          <div class="form-group">
+            <input
+              type="text"
+              id="o-tim-ban-do"
+              class="search-input"
+              placeholder="Tìm tên hộ nghề, thôn bản..."
+            >
+          </div>
+
+          <div class="filter-pills" id="bo-loc-ban-do">
+            <button class="pill-btn active" data-craft="all">Tất cả</button>
+            <button class="pill-btn" data-craft="dua-tre-luong">🎋 Đũa tre, luồng</button>
+            <button class="pill-btn" data-craft="dan-lat">🧺 Đan lát</button>
+          </div>
+
+          <div style="margin-top:12px; display:flex; justify-content:space-between; align-items:center;">
+            <span id="dem-diem-ban-do" style="font-size:13px; color:var(--mau-chu-phu);"></span>
+            <button type="button" id="nut-ve-tam" class="btn btn-soft btn-sm">🎯 Về tâm xã</button>
+          </div>
+
+          <!-- Danh sách các hộ nghề khớp bộ lọc -->
+          <div id="danh-sach-ho-nghe" class="artisan-list"></div>
+        </aside>
+
+        <!-- Cột phải: Khung bản đồ Leaflet và thẻ chi tiết điểm đang chọn -->
+        <div>
+          <div class="map-canvas-wrap">
+            <div id="ban-do-chinh"></div>
+            <div class="map-legend">
+              <span><i class="legend-dot" style="background:#2d5a3d;"></i>Nghề đũa tre, luồng</span>
+              <span><i class="legend-dot" style="background:#b86b35;"></i>Nghề đan lát truyền thống</span>
+              <span style="margin-left:auto; color:var(--mau-chu-phu);">Góc phải trên bản đồ: đổi sang Ảnh vệ tinh</span>
+            </div>
+          </div>
+
+          <!-- Bảng hiển thị chi tiết hộ nghề khi nhấn vào điểm ghim -->
+          <section id="chi-tiet-diem-chon" class="map-detail-card">
+            <p style="color:var(--mau-chu-phu);">
+              👆 Hãy nhấn vào một điểm ghim trên bản đồ hoặc chọn một hộ làm nghề ở danh sách bên trái để xem thông tin chi tiết.
+            </p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer-chung" class="site-footer"></footer>
+  <nav id="mobile-nav-chung" class="mobile-bottom-nav"></nav>
+
+  <!-- Nạp thư viện Leaflet và các tệp dữ liệu -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="data/site-config.js"></script>
+  <script src="data/crafts.js"></script>
+  <script src="data/artisans.js"></script>
+  <script src="data/products.js"></script>
+  <script src="js/media-store.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/map.js"></script>
+</body>
+</html>

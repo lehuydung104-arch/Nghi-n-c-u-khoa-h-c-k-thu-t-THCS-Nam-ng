@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sản phẩm thủ công địa phương – Bản đồ ký ức quê hương</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="header-chung" class="site-header"></header>
+
+  <main>
+    <!-- Dải tiêu đề trang Sản phẩm -->
+    <section class="page-banner">
+      <div class="container">
+        <h1>Sản phẩm thủ công Nam Động – Thiên Phủ</h1>
+        <p>
+          Trưng bày và quảng bá các sản phẩm đũa tre, luồng và đồ đan lát truyền thống. Nhấn vào từng sản phẩm để xem câu chuyện nghề, bản đồ nguồn gốc và mã QR truy xuất.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- Thanh tìm kiếm và lọc sản phẩm -->
+        <div class="info-panel" style="margin-bottom:26px;">
+          <div class="grid-2" style="align-items:center; gap:16px;">
+            <div>
+              <input
+                type="text"
+                id="o-tim-san-pham"
+                class="search-input"
+                placeholder="Tìm tên sản phẩm (VD: đũa luồng, gùi, địu, rổ, rá...)"
+              >
+            </div>
+            <div class="filter-pills" id="bo-loc-san-pham">
+              <button class="pill-btn active" data-craft="all">Tất cả sản phẩm</button>
+              <button class="pill-btn" data-craft="dua-tre-luong">🎋 Đũa tre, luồng</button>
+              <button class="pill-btn" data-craft="dan-lat">🧺 Đan lát truyền thống</button>
+            </div>
+          </div>
+          <div style="margin-top:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <span id="dem-san-pham" style="font-size:13.5px; color:var(--mau-chu-phu);"></span>
+            <a class="btn btn-soft btn-sm" href="qr-studio.html">🖨️ In bảng mã QR cho tất cả sản phẩm</a>
+          </div>
+        </div>
+
+        <!-- Lưới hiển thị danh sách sản phẩm -->
+        <div id="luoi-san-pham" class="grid-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer-chung" class="site-footer"></footer>
+  <nav id="mobile-nav-chung" class="mobile-bottom-nav"></nav>
+
+  <script src="data/site-config.js"></script>
+  <script src="data/crafts.js"></script>
+  <script src="data/artisans.js"></script>
+  <script src="data/products.js"></script>
+  <script src="js/media-store.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/products.js"></script>
+</body>
+</html>
