@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản lý 2 Mã QR Chính – Bản đồ ký ức quê hương</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="header-chung" class="site-header"></header>
+
+  <main>
+    <!-- 1. Dải tiêu đề trang quản lý riêng 2 mã QR chính -->
+    <section class="page-banner">
+      <div class="container">
+        <h1>Quản lý 2 Mã QR Chính (Trang chủ &amp; Sản phẩm)</h1>
+        <p>
+          Khu vực tách riêng để bạn dễ kiểm soát, tải ảnh sắc nét và in khổ A4 cho 2 mã QR tổng: dẫn về <strong>Trang chủ</strong> và dẫn về <strong>Trang danh mục sản phẩm 3 cột</strong>.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- 2. Bảng đổi đường dẫn gốc khi chuyển sang tên miền dự thi (tự ẩn khi in A4) -->
+        <div class="info-panel no-print" style="margin-bottom:26px;">
+          <h2 style="font-size:20px; margin-bottom:8px;">Đường dẫn gốc của trang web</h2>
+          <p style="font-size:13.5px; color:var(--mau-chu-phu); margin-bottom:14px;">
+            Hệ thống tự nhận diện đường dẫn web hiện tại. Khi chuyển sang link tài khoản dự thi chính thức, bạn chỉ cần mở trang này trên link mới (hoặc dán link mới vào ô bên dưới) rồi bấm <strong>Cập nhật 2 mã QR</strong>.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+            <input
+              type="text"
+              id="o-duong-dan-qr-chinh"
+              class="text-input"
+              style="flex:1; min-width:260px;"
+              placeholder="https://ten-tai-khoan.github.io/ten-du-an/"
+            >
+            <button type="button" id="nut-cap-nhat-2-qr" class="btn btn-primary">🔄 Cập nhật 2 mã QR</button>
+            <button type="button" id="nut-in-2-qr" class="btn btn-accent">🖨️ In 2 mã QR (Khổ A4)</button>
+          </div>
+        </div>
+
+        <!-- 3. Khu vực hiển thị đúng 2 Mã QR tách riêng -->
+        <div id="khung-2-ma-qr" class="qr-main-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer-chung" class="site-footer"></footer>
+  <nav id="mobile-nav-chung" class="mobile-bottom-nav"></nav>
+
+  <!-- Thư viện tạo mã QR & các tệp dùng chung -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="data/site-config.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/qr-links.js"></script>
+</body>
+</html>
