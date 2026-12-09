@@ -1,121 +1,74 @@
 /* ============================================================================
    TỆP: data/products.js
-   NHIỆM VỤ: Lưu danh sách các sản phẩm thủ công truyền thống để trưng bày,
-             truy xuất nguồn gốc và tự động tạo mã QR.
+   NHIỆM VỤ: Lưu danh sách các sản phẩm thủ công truyền thống tại Nam Động –
+             Xã Thiên Phủ theo đúng bảng nội dung dự án:
+             1) Sản phẩm đũa tre/luồng (sp-dua)
+             2) Sản phẩm gùi (sp-gui)
+             3) Sản phẩm địu (sp-diu)
+             4) Sản phẩm rổ, rá (sp-ro-ra)
 
    CÁCH THÊM 1 SẢN PHẨM MỚI (CHỈ CẦN LÀM 3 BƯỚC):
    1. Sao chép 1 khối từ dấu { đến dấu }, bên dưới và dán vào cuối danh sách.
-   2. Đổi "id" thành mã riêng không dấu (ví dụ: "sp-dan-05").
-   3. Sửa tên sản phẩm, chọn đúng "craftId" ("dua-tre-luong" hoặc "dan-lat")
-      và "artisanId" (ví dụ: "ho-01").
-   => Trang chủ, Trang sản phẩm, Trang chi tiết và Xưởng in QR sẽ TỰ ĐỘNG cập nhật!
+   2. Đổi "id" thành mã riêng không dấu (ví dụ: "sp-moi").
+   3. Sửa tên, chọn đúng "craftId" ("dua-tre-luong" hoặc "dan-lat") và "artisanId".
    ============================================================================ */
 
 window.DATA_PRODUCTS = [
   {
-    id: "sp-dua-01",
+    id: "sp-dua",
     craftId: "dua-tre-luong",
     artisanId: "ho-01",
-    tenSanPham: "Đũa luồng cật tự nhiên (Bó 10 đôi)",
-    giaThamKhao: "35.000đ / bó 10 đôi",
-    chatLieu: "Cật luồng già tự nhiên tại địa phương",
-    kichThuoc: "Dài 25 cm, đầu tròn thon gọn",
-    congDung: "Dùng ăn cơm hằng ngày trong gia đình, thân thiện với môi trường và an toàn cho sức khỏe.",
-    baoQuan: "Rửa sạch sau khi dùng, để nơi khô thoáng; tránh ngâm nước quá lâu.",
-    moTaNgan: "Đũa làm từ phần cật luồng già, phơi nắng tự nhiên không hóa chất, cầm chắc tay và ít cong vênh.",
-    cauChuyenSanPham:
-      "Mỗi bó đũa được chọn từ thân luồng đủ tuổi trên đồi xã Thiên Phủ, trải qua 6 công đoạn từ cưa khúc, chẻ cật, chuốt tròn đến phơi nắng tự nhiên để giữ trọn mùi thơm mộc của tre luồng.",
-    // Danh sách ảnh sản phẩm (có thể thêm nhiều ảnh, hoặc thêm trực tiếp tại trang Quản lý ảnh)
+    tenSanPham: "Sản phẩm đũa tre/luồng",
+    chatLieu: "Cây tre, luồng già tự nhiên tại địa phương (đủ tuổi từ 3 năm trở lên)",
+    dacDiem: "Thớ thịt dày, chắc tay, bề mặt chuốt nhẵn tự nhiên, phơi nắng không hóa chất tẩy trắng, ít cong vênh.",
+    congDung: "Dùng trong bữa cơm hằng ngày (đũa ăn) và nấu nướng (đũa bếp), an toàn cho sức khỏe và thân thiện với môi trường.",
+    cachSuDung: "Rửa sạch sau mỗi lần dùng, dựng nơi khô thoáng, tránh ngâm nước quá lâu để đũa luôn bền đẹp.",
+    giaTri:
+      "Gắn bó với đời sống sinh hoạt hằng ngày của bà con Nam Động – xã Thiên Phủ, góp phần tận dụng nguồn nguyên liệu tre luồng bản địa và duy trì sinh kế bền vững.",
+    moTaNgan: "Đũa làm từ phần cật tre, luồng già tự nhiên, trải qua 6 công đoạn thủ công từ chọn cây, chẻ nan, chuốt tròn đến phơi nắng.",
+    // Danh sách ảnh sản phẩm (có thể thêm trực tiếp tại mục Quản lý ảnh khi bật Admin)
     images: []
   },
   {
-    id: "sp-dua-02",
-    craftId: "dua-tre-luong",
-    artisanId: "ho-02",
-    tenSanPham: "Đũa tre già nấu bếp (Đôi dài)",
-    giaThamKhao: "20.000đ / đôi",
-    chatLieu: "Tre già phơi khô tự nhiên",
-    kichThuoc: "Dài 38 cm – 40 cm",
-    congDung: "Dùng xào nấu, chiên rán, đảo thức ăn mà không lo nóng tay hay biến dạng ở nhiệt độ cao.",
-    baoQuan: "Rửa sạch, dựng thẳng cho ráo nước ở nơi thoáng gió.",
-    moTaNgan: "Đũa bếp dài chắc chắn, bề mặt nhẵn mịn, chịu nhiệt tốt và không sinh chất độc hại khi nấu nướng.",
-    cauChuyenSanPham:
-      "Đũa nấu bếp được người thợ lựa những đoạn tre thẳng và dài mắt nhất, vót tay cẩn thận để hai đầu cân bằng, giúp thao tác nấu nướng thuận tiện và bền bỉ.",
-    images: []
-  },
-  {
-    id: "sp-dua-03",
-    craftId: "dua-tre-luong",
-    artisanId: "ho-01",
-    tenSanPham: "Đũa tre mộc đầu vuông truyền thống (Bó 10 đôi)",
-    giaThamKhao: "40.000đ / bó 10 đôi",
-    chatLieu: "Tre già bản địa chọn lọc",
-    kichThuoc: "Dài 26 cm, đầu cầm vuông – đầu gắp tròn",
-    congDung: "Phù hợp cho bữa cơm gia đình, dễ đặt trên bàn ăn không bị lăn.",
-    baoQuan: "Rửa sạch bằng nước ấm, phơi ráo nắng nhẹ định kỳ.",
-    moTaNgan: "Thiết kế đầu vuông truyền thống dễ cầm nắm, hạn chế trơn trượt khi gắp thức ăn.",
-    cauChuyenSanPham:
-      "Kiểu đũa đầu vuông – chân tròn mang nét quen thuộc trong mâm cơm truyền thống vùng cao, thể hiện sự tỉ mỉ ở từng đường vót phẳng của người thợ.",
-    images: []
-  },
-  {
-    id: "sp-dan-01",
+    id: "sp-gui",
     craftId: "dan-lat",
     artisanId: "ho-03",
-    tenSanPham: "Gùi tre mây truyền thống",
-    giaThamKhao: "250.000đ – 350.000đ / chiếc",
-    chatLieu: "Nan giang, tre già và dây mây rừng",
-    kichThuoc: "Cao 40 cm, đường kính miệng 30 cm",
-    congDung: "Dùng đựng nông sản đi nương, trưng bày không gian văn hóa hoặc làm đồ trang trí mộc mạc.",
-    baoQuan: "Tránh để nơi ẩm ướt lâu ngày; có thể lau khô và phơi nắng nhẹ để giữ màu nan đẹp.",
-    moTaNgan: "Chiếc gùi đan tay tỉ mỉ với mắt đan đều đặn, khung vành cạp mây chắc chắn mang đậm bản sắc vùng cao.",
-    cauChuyenSanPham:
-      "Để hoàn thiện một chiếc gùi đẹp, nghệ nhân mất nhiều ngày từ khâu lên rừng lấy giang, mây đến chẻ nan, bắt đáy, dựng thân và cạp vành. Mỗi chiếc gùi là kết tinh của kinh nghiệm truyền đời.",
+    tenSanPham: "Sản phẩm gùi",
+    chatLieu: "Nan giang, tre già chọn lọc và dây mây rừng buộc thủ công",
+    dacDiem: "Mắt đan đều tay, đáy vuông chắc chắn, thân đan thoáng, miệng cạp vành mây bền dẻo mang đậm bản sắc vùng cao.",
+    congDung: "Dùng đựng nông sản, vật dụng khi đi nương rẫy; đồng thời được sử dụng để trưng bày không gian văn hóa truyền thống.",
+    cachSuDung: "Đeo hai dây quai cân bằng trên vai khi mang đồ; sau khi dùng giữ nơi khô ráo, tránh ẩm mốc và vật nặng đè biến dạng.",
+    giaTri:
+      "Chiếc gùi là hình ảnh quen thuộc gắn với lao động miền núi của đồng bào địa phương, kết tinh sự khéo léo và kinh nghiệm đan lát truyền đời của nghệ nhân xã Thiên Phủ.",
+    moTaNgan: "Giới thiệu đặc điểm, công dụng, hình ảnh và thông tin chiếc gùi truyền thống đan tay tỉ mỉ từ tre, giang và mây rừng.",
     images: []
   },
   {
-    id: "sp-dan-02",
+    id: "sp-diu",
     craftId: "dan-lat",
     artisanId: "ho-03",
-    tenSanPham: "Địu nan mây tre thủ công",
-    giaThamKhao: "220.000đ / chiếc",
-    chatLieu: "Nan giang dẻo và mây rừng buộc thủ công",
-    kichThuoc: "Cao 35 cm, thân gọn ôm lưng",
-    congDung: "Thuận tiện mang đồ nhẹ khi đi rẫy, du lịch trải nghiệm hoặc trưng bày giới thiệu văn hóa địa phương.",
-    baoQuan: "Treo nơi khô ráo, tránh vật nặng đè làm móp dáng nan.",
-    moTaNgan: "Trọng lượng nhẹ, nan chuốt mịn không xơ, quai đeo chắc chắn phù hợp với nhiều mục đích sử dụng.",
-    cauChuyenSanPham:
-      "Địu truyền thống gắn liền với bước chân lao động trên triền dốc của bà con xã Thiên Phủ, được đan khéo léo để ôm sát vai lưng mà vẫn thông thoáng.",
+    tenSanPham: "Sản phẩm địu",
+    chatLieu: "Nan giang dẻo vót mịn và dây mây rừng bền chắc",
+    dacDiem: "Trọng lượng nhẹ, dáng gọn ôm lưng, nan chuốt mịn không xơ, quai đeo êm và chắc chắn.",
+    congDung: "Thuận tiện mang đồ nhẹ, nông sản trên các triền dốc hoặc dùng trong hoạt động trải nghiệm, giới thiệu văn hóa địa phương.",
+    cachSuDung: "Điều chỉnh dây quai vừa vặn với vai để phân tán trọng lượng đều trên lưng; treo nơi thoáng mát sau khi sử dụng.",
+    giaTri:
+      "Phản ánh sự sáng tạo thích nghi với địa hình đồi núi của người dân Nam Động – xã Thiên Phủ, vừa hữu ích trong lao động vừa mang giá trị văn hóa cộng đồng đặc sắc.",
+    moTaNgan: "Giới thiệu đặc điểm, cách sử dụng và giá trị văn hóa – đời sống của sản phẩm địu thủ công truyền thống.",
     images: []
   },
   {
-    id: "sp-dan-03",
+    id: "sp-ro-ra",
     craftId: "dan-lat",
     artisanId: "ho-04",
-    tenSanPham: "Rổ tre đan thủ công đa năng",
-    giaThamKhao: "65.000đ / chiếc",
-    chatLieu: "Nan tre cật và vành mây rừng",
-    kichThuoc: "Đường kính 32 cm, sâu 12 cm",
-    congDung: "Dùng rửa rau quả, đựng thực phẩm, phơi nông sản sạch trong gia đình.",
-    baoQuan: "Vệ sinh sạch và treo ráo nước sau mỗi lần sử dụng.",
-    moTaNgan: "Rổ đan lóng mốt thoáng khí, thoát nước nhanh, vành cạp mây chắc tay thay thế đồ nhựa dùng một lần.",
-    cauChuyenSanPham:
-      "Chiếc rổ tre quen thuộc trong căn bếp Việt được người thợ Nam Động chẻ từ tre già, cạp vành dày dặn giúp giữ dáng tròn bền bỉ qua nhiều năm sử dụng.",
-    images: []
-  },
-  {
-    id: "sp-dan-04",
-    craftId: "dan-lat",
-    artisanId: "ho-04",
-    tenSanPham: "Rá vo gạo nan mịn truyền thống",
-    giaThamKhao: "75.000đ / chiếc",
-    chatLieu: "Nan giang vót mỏng, vành tre bọc mây",
-    kichThuoc: "Đường kính 28 cm, sâu 11 cm",
-    congDung: "Dùng vo gạo, đãi đỗ, vớt thực phẩm nhỏ mà không lọt hạt.",
-    baoQuan: "Đổ hết vụn gạo sau khi dùng, rửa sạch và phơi khô thoáng.",
-    moTaNgan: "Nan vót cực mịn và đan khít đều, vừa thoát nước nhanh vừa giữ trọn từng hạt gạo.",
-    cauChuyenSanPham:
-      "Đan rá vo gạo đòi hỏi đôi tay kiên nhẫn vì bản nan rất nhỏ và mỏng, phải đan kín đều sao cho nước chảy thông thoáng nhưng hạt gạo không lọt qua khe.",
+    tenSanPham: "Sản phẩm rổ, rá",
+    chatLieu: "Nan tre cật, nan giang vót mỏng và vành cạp mây rừng",
+    dacDiem: "Rổ đan lóng thoáng thoát nước nhanh; rá đan nan nhỏ khít đều không lọt hạt gạo; vành cạp dày giữ dáng tròn bền bỉ.",
+    congDung: "Dùng rửa rau quả, vo gạo, đãi đỗ, đựng thực phẩm và phơi nông sản sạch trong mỗi gia đình.",
+    cachSuDung: "Gõ nhẹ loại bỏ vụn thức ăn, rửa sạch và treo nơi thoáng gió sau khi dùng để kéo dài tuổi thọ sản phẩm.",
+    giaTri:
+      "Vật dụng thân thuộc trong căn bếp truyền thống, thay thế đồ nhựa dùng một lần bằng chất liệu tre nứa tự nhiên thân thiện với môi trường.",
+    moTaNgan: "Giới thiệu hình ảnh, công dụng và tư liệu nghề đan rổ, rá truyền thống bền đẹp, gần gũi với đời sống gia đình.",
     images: []
   }
 ];

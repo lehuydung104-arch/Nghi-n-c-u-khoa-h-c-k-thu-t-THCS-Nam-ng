@@ -131,7 +131,32 @@ function hienThiNoiDungNghe(craftId) {
   });
   htmlQuyTrinh += "</div>";
 
-  // 4. Lọc danh sách các hộ đang làm nhóm nghề này để liên kết sang Bản đồ
+  // 4. Lọc các sản phẩm tiêu biểu thuộc nhóm nghề này (để người xem tra cứu trực tiếp)
+  var sanPhamThuocNghe = (window.DATA_PRODUCTS || []).filter(function (sp) {
+    return sp.craftId === nghe.id;
+  });
+
+  var htmlSanPhamNghe = '<div class="grid-3">';
+  sanPhamThuocNghe.forEach(function (sp) {
+    var dsAnhSp = layTatCaAnhCuaMuc("product:" + sp.id, sp.images);
+    var anhSp = dsAnhSp.length > 0
+      ? '<img src="' + dsAnhSp[0].url + '" alt="' + escapeHtml(sp.tenSanPham) + '">'
+      : taoKhungChoAnh(sp.tenSanPham, "Thêm ảnh cho sản phẩm này.", "product:" + sp.id);
+
+    htmlSanPhamNghe +=
+      '<article class="card">' +
+      '<div class="card-media">' + anhSp + "</div>" +
+      '<div class="card-body">' +
+      '<h3 class="card-title">' + escapeHtml(sp.tenSanPham) + "</h3>" +
+      '<p class="card-desc">' + escapeHtml(sp.moTaNgan) + "</p>" +
+      '<div class="card-footer">' +
+      '<span style="font-size:13px; color:var(--mau-chu-dao); font-weight:600;">Tư liệu sản phẩm</span>' +
+      '<a class="btn btn-primary btn-sm" href="product-detail.html?id=' + encodeURIComponent(sp.id) + '">Xem chi tiết →</a>' +
+      "</div></div></article>";
+  });
+  htmlSanPhamNghe += "</div>";
+
+  // 5. Lọc danh sách các hộ đang làm nhóm nghề này để liên kết sang Bản đồ
   var cacHoLamNghe = (window.DATA_ARTISANS || []).filter(function (ho) {
     return ho.craftId === nghe.id;
   });
@@ -174,6 +199,14 @@ function hienThiNoiDungNghe(craftId) {
     '<a class="btn btn-primary btn-sm" href="products.html?nghe=' + encodeURIComponent(nghe.id) + '">🧺 Xem sản phẩm của nghề này →</a>' +
     "</div>" +
     htmlQuyTrinh +
+
+    '<div class="section-header" style="margin-top:44px;">' +
+    "<div>" +
+    '<span class="section-kicker">Thành phẩm từ đôi tay người thợ</span>' +
+    "<h2>Sản phẩm tiêu biểu của nghề (" + sanPhamThuocNghe.length + " sản phẩm)</h2>" +
+    "</div>" +
+    "</div>" +
+    htmlSanPhamNghe +
 
     '<div class="section-header" style="margin-top:44px;">' +
     "<div>" +

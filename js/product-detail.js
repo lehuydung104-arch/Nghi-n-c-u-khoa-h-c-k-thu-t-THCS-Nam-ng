@@ -104,26 +104,23 @@ function veNoiDungChiTiet(sp) {
     "</div>" +
     "</div>" +
 
-    // Cột phải: Thông tin sản phẩm & Mã QR
+    // Cột phải: Thông tin giới thiệu sản phẩm & Mã QR
     '<div class="info-panel">' +
     taoNhanNghe(sp.craftId) +
     '<h1 style="font-size:28px; margin:10px 0 8px;">' + escapeHtml(sp.tenSanPham) + "</h1>" +
-    '<div style="font-size:20px; font-weight:700; color:var(--mau-diem-nhan-dam); margin-bottom:10px;">Giá tham khảo: ' +
-    escapeHtml(sp.giaThamKhao) +
-    "</div>" +
-    '<p style="color:var(--mau-chu-phu);">' + escapeHtml(sp.moTaNgan) + "</p>" +
+    '<p style="color:var(--mau-chu-phu); margin-bottom:10px;">' + escapeHtml(sp.moTaNgan) + "</p>" +
 
     '<ul class="spec-list">' +
     "<li><span>Nhóm nghề</span><strong>" + escapeHtml(nghe ? nghe.tenNghe : "") + "</strong></li>" +
-    "<li><span>Chất liệu</span><strong>" + escapeHtml(sp.chatLieu) + "</strong></li>" +
-    "<li><span>Kích thước / Đặc điểm</span><strong>" + escapeHtml(sp.kichThuoc) + "</strong></li>" +
+    "<li><span>Nguyên liệu / Chất liệu</span><strong>" + escapeHtml(sp.chatLieu) + "</strong></li>" +
+    "<li><span>Đặc điểm nổi bật</span><strong>" + escapeHtml(sp.dacDiem) + "</strong></li>" +
     "<li><span>Công dụng</span><strong>" + escapeHtml(sp.congDung) + "</strong></li>" +
-    "<li><span>Bảo quản</span><strong>" + escapeHtml(sp.baoQuan) + "</strong></li>" +
+    "<li><span>Cách sử dụng &amp; Bảo quản</span><strong>" + escapeHtml(sp.cachSuDung) + "</strong></li>" +
     "</ul>" +
 
     '<div class="notice-box">' +
-    "<strong>📖 Câu chuyện sản phẩm:</strong><br>" +
-    escapeHtml(sp.cauChuyenSanPham) +
+    "<strong>📖 Giá trị &amp; Tư liệu sản phẩm:</strong><br>" +
+    escapeHtml(sp.giaTri) +
     "</div>" +
 
     // Khối mã QR của riêng sản phẩm này

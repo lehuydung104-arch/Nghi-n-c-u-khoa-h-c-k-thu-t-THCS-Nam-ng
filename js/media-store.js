@@ -96,7 +96,7 @@ window.MediaStore = (function () {
 
   /* --------------------------------------------------------------------------
      HÀM 3: themAnh(targetKey, urlAnh, chuThich, tenTepGoc)
-     Nhiệm vụ: Lưu 1 ảnh mới vào đúng mục (ví dụ: "step:dua-b1" hoặc "product:sp-dua-01").
+     Nhiệm vụ: Lưu 1 ảnh mới vào đúng mục (ví dụ: "step:dua-b1" hoặc "product:sp-gui").
      -------------------------------------------------------------------------- */
   function themAnh(targetKey, urlAnh, chuThich, tenTepGoc) {
     return moCSDL().then(function (db) {

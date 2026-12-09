@@ -57,8 +57,10 @@ function hienThiDanhSachSanPham() {
     var khopTuKhoa =
       tuKhoaThuong === "" ||
       sp.tenSanPham.toLowerCase().indexOf(tuKhoaThuong) !== -1 ||
-      sp.chatLieu.toLowerCase().indexOf(tuKhoaThuong) !== -1 ||
-      sp.moTaNgan.toLowerCase().indexOf(tuKhoaThuong) !== -1;
+      (sp.chatLieu || "").toLowerCase().indexOf(tuKhoaThuong) !== -1 ||
+      (sp.dacDiem || "").toLowerCase().indexOf(tuKhoaThuong) !== -1 ||
+      (sp.congDung || "").toLowerCase().indexOf(tuKhoaThuong) !== -1 ||
+      (sp.moTaNgan || "").toLowerCase().indexOf(tuKhoaThuong) !== -1;
     return khopNghe && khopTuKhoa;
   });
 
@@ -95,8 +97,8 @@ function hienThiDanhSachSanPham() {
       escapeHtml(ngheNhan ? ngheNhan.tenNgheNhan : "Cơ sở địa phương") +
       "</div>" +
       '<div class="card-footer">' +
-      '<strong style="color:var(--mau-diem-nhan-dam); font-size:14px;">' + escapeHtml(sp.giaThamKhao) + "</strong>" +
-      '<a class="btn btn-primary btn-sm" href="product-detail.html?id=' + encodeURIComponent(sp.id) + '">Chi tiết &amp; QR →</a>' +
+      '<span style="font-size:13px; color:var(--mau-chu-dao); font-weight:600;">📍 ' + escapeHtml(ngheNhan ? ngheNhan.thonBan : "Xã Thiên Phủ") + "</span>" +
+      '<a class="btn btn-primary btn-sm" href="product-detail.html?id=' + encodeURIComponent(sp.id) + '">Xem thông tin →</a>' +
       "</div>" +
       "</div>" +
       "</article>";

@@ -339,8 +339,8 @@
           '<p class="card-desc">' + escapeHtml(sp.moTaNgan) + "</p>" +
           '<div style="font-size:13px; color:var(--mau-chu-phu);">📍 ' + escapeHtml(ngheNhan ? ngheNhan.thonBan : "Xã Thiên Phủ") + "</div>" +
           '<div class="card-footer">' +
-          '<strong style="color:var(--mau-diem-nhan-dam); font-size:14px;">' + escapeHtml(sp.giaThamKhao) + "</strong>" +
-          '<a class="btn btn-outline btn-sm" href="product-detail.html?id=' + encodeURIComponent(sp.id) + '">Xem chi tiết</a>' +
+          '<span style="font-size:13px; color:var(--mau-chu-dao); font-weight:600;">Thủ công truyền thống</span>' +
+          '<a class="btn btn-outline btn-sm" href="product-detail.html?id=' + encodeURIComponent(sp.id) + '">Tìm hiểu chi tiết →</a>' +
           "</div></div></article>";
       });
       document.getElementById("vung-san-pham-noi-bat").innerHTML = html;
