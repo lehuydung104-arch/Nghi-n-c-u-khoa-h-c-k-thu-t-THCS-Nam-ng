@@ -17,12 +17,6 @@ var danhSachAnhHienTai = [];
 function khoiTaoTrangChiTiet() {
   khoiTaoKhungTrang("products");
 
-  // Nếu người dùng đi từ trang Mã QR Sản phẩm sang (?from=qr-products), nút quay lại sẽ trả về đúng trang đó
-  var nutQuayLai = document.getElementById("nut-quay-lai-sp");
-  if (nutQuayLai && layThamSoUrl("from") === "qr-products") {
-    nutQuayLai.href = "qr-products.html";
-  }
-
   // Lấy mã sản phẩm trên URL; nếu không truyền thì mặc định mở sản phẩm đầu tiên
   var maSp = layThamSoUrl("id");
   var sanPham = maSp ? timSanPhamTheoId(maSp) : (window.DATA_PRODUCTS || [])[0];
