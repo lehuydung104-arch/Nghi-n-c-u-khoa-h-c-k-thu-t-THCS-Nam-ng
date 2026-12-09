@@ -552,6 +552,19 @@ main {
   box-shadow: var(--bong-vua);
 }
 
+/* Thẻ sản phẩm bấm được toàn bộ (dùng trên trang gioi-thieu-san-pham.html) */
+.product-card-link {
+  color: inherit;
+  cursor: pointer;
+}
+
+/* Lưới 2 mã QR chính trong thư mục tách riêng qr/ */
+.qr-main-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
 .card-media {
   height: 215px;
   background-color: var(--mau-nen-phu);
@@ -1450,7 +1463,8 @@ body:not(.che-do-admin) .chi-admin {
   }
 
   .grid-2,
-  .grid-3 {
+  .grid-3,
+  .qr-main-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1485,6 +1499,12 @@ body:not(.che-do-admin) .chi-admin {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 12px;
+  }
+
+  .qr-main-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
   }
 
   .qr-label-card {

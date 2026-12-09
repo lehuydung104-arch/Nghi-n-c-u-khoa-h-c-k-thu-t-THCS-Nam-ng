@@ -17,6 +17,12 @@ var danhSachAnhHienTai = [];
 function khoiTaoTrangChiTiet() {
   khoiTaoKhungTrang("products");
 
+  // Nếu đi từ trang Giới thiệu sản phẩm (QR) sang, nút quay lại trả về đúng trang đó
+  var nutQuayLai = document.getElementById("nut-quay-lai-sp");
+  if (nutQuayLai && layThamSoUrl("from") === "gioi-thieu-san-pham") {
+    nutQuayLai.href = "gioi-thieu-san-pham.html";
+  }
+
   // Lấy mã sản phẩm trên URL; nếu không truyền thì mặc định mở sản phẩm đầu tiên
   var maSp = layThamSoUrl("id");
   var sanPham = maSp ? timSanPhamTheoId(maSp) : (window.DATA_PRODUCTS || [])[0];

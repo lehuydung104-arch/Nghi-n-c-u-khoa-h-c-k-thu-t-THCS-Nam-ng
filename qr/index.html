@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản lý 2 Mã QR Chính – Bản đồ ký ức quê hương</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <!-- Thanh điều hướng gọn riêng cho thư mục quản lý mã QR -->
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <a class="brand-link" href="../index.html">
+        <div class="brand-icon">🏷️</div>
+        <div class="brand-text">
+          <strong>Quản lý 2 Mã QR Chính</strong>
+          <span>Thư mục tách riêng (qr/) • Nam Động – Xã Thiên Phủ</span>
+        </div>
+      </a>
+      <nav class="desktop-nav" aria-label="Điều hướng quản lý QR">
+        <a href="../index.html">← Về Trang chủ</a>
+        <a href="../gioi-thieu-san-pham.html">Trang giới thiệu SP</a>
+        <a href="../qr-studio.html">Bộ 5 mã QR chi tiết</a>
+        <a href="../media-manager.html">Quản lý ảnh</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="vung-chinh-qr">
+    <!-- Dải tiêu đề -->
+    <section class="page-banner">
+      <div class="container">
+        <h1>Quản lý 2 Mã QR Chính của Dự Án</h1>
+        <p>
+          Tách riêng 2 mã QR tổng để bạn dễ kiểm soát, tải ảnh sắc nét và in ấn: <strong>Mã QR 1 dẫn về Trang chủ</strong> và <strong>Mã QR 2 dẫn về Trang giới thiệu chung tất cả sản phẩm (3 cột)</strong>.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- Bảng cài đặt đường dẫn gốc & nút In A4 (tự ẩn khi in) -->
+        <div class="info-panel no-print" style="margin-bottom:26px;">
+          <h2 style="font-size:20px; margin-bottom:8px;">Đường dẫn gốc của website</h2>
+          <p style="font-size:13.5px; color:var(--mau-chu-phu); margin-bottom:14px;">
+            Hệ thống tự nhận diện link hiện tại. Khi chuyển sang tài khoản dự thi chính thức, chỉ cần mở trang này trên link mới (hoặc dán link mới vào ô dưới) rồi bấm <strong>Cập nhật 2 mã QR</strong>.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+            <input
+              type="text"
+              id="o-duong-dan-goc-2qr"
+              class="text-input"
+              style="flex:1; min-width:260px;"
+              placeholder="https://ten-tai-khoan.github.io/ten-du-an/"
+            >
+            <button type="button" id="nut-cap-nhat-2qr" class="btn btn-primary">🔄 Cập nhật 2 mã QR</button>
+            <button type="button" id="nut-in-2qr" class="btn btn-accent">🖨️ In 2 mã QR (Khổ A4)</button>
+          </div>
+        </div>
+
+        <!-- Khung hiển thị đúng 2 Mã QR tách riêng -->
+        <div id="luoi-2-ma-qr" class="qr-main-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Nạp thư viện tạo QR, cấu hình dự án và tệp xử lý riêng trong thư mục qr/ -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="../data/site-config.js"></script>
+  <script src="qr-chinh.js"></script>
+</body>
+</html>

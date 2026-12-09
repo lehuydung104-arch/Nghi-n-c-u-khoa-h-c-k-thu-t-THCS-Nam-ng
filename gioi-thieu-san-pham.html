@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giới thiệu sản phẩm thủ công – Bản đồ ký ức quê hương</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Thanh điều hướng dùng chung -->
+  <header id="header-chung" class="site-header"></header>
+
+  <main>
+    <!-- 1. Phần giới thiệu chung về các sản phẩm thủ công truyền thống -->
+    <section class="page-banner">
+      <div class="container">
+        <h1>Giới thiệu các sản phẩm thủ công truyền thống</h1>
+        <p>
+          Từ nguồn tre, luồng, giang và mây rừng bản địa tại Nam Động – xã Thiên Phủ, bàn tay khéo léo của người dân đã tạo nên những vật dụng mộc mạc, bền đẹp và đậm bản sắc văn hóa địa phương.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. Lưới giới thiệu toàn bộ sản phẩm (tối đa 3 cột/hàng, tự xuống dòng khi nhiều hơn 3 sản phẩm) -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header" style="margin-bottom:24px;">
+          <div>
+            <span class="section-kicker">Tinh hoa bàn tay người thợ xã Thiên Phủ</span>
+            <h2>Các sản phẩm tiêu biểu của địa phương</h2>
+            <p class="section-subtitle">
+              Nhấn vào từng sản phẩm bên dưới để tìm hiểu đầy đủ đặc điểm, công dụng, cách sử dụng, câu chuyện nghề và vị trí cơ sở làm nghề trên bản đồ.
+            </p>
+          </div>
+          <a class="btn btn-outline btn-sm" href="index.html">🏠 Về Trang chủ</a>
+        </div>
+
+        <!-- Lưới 3 cột (.grid-3): tự động lấy dữ liệu từ data/products.js -->
+        <div id="luoi-gioi-thieu-san-pham" class="grid-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer-chung" class="site-footer"></footer>
+  <nav id="mobile-nav-chung" class="mobile-bottom-nav"></nav>
+
+  <!-- Nạp tệp dữ liệu và hàm dùng chung -->
+  <script src="data/site-config.js"></script>
+  <script src="data/crafts.js"></script>
+  <script src="data/artisans.js"></script>
+  <script src="data/products.js"></script>
+  <script src="js/media-store.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/gioi-thieu-san-pham.js"></script>
+</body>
+</html>
