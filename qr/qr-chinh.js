@@ -41,7 +41,7 @@ function dangNhapQuanTriQr() {
       return;
     }
   }
-  try { sessionStorage.setItem(KHOA_ADMIN_QR, "1"); } catch (e) {}
+  try { sessionStorage.setItem(KHOA_ADMIN_QR, "1"); } catch (e) { }
   window.location.reload();
 }
 
@@ -78,7 +78,7 @@ function veHaiMaQr(duongDanGoc) {
     {
       idKhung: "qr-chinh-gioi-thieu-sp",
       nhan: "Mã QR 2 • Giới thiệu chung sản phẩm",
-      tieuDe: "Trang Giới thiệu các sản phẩm (Lưới 3 cột)",
+      tieuDe: "Trang Giới thiệu các sản phẩm",
       moTa: "Quét để mở trang giới thiệu chung tất cả sản phẩm (3 cột, tự xuống dòng); bấm vào từng sản phẩm để xem trang chi tiết.",
       goiY: "Phù hợp đặt tại bàn trưng bày sản phẩm, tờ rơi giới thiệu",
       url: urlSanPham,
