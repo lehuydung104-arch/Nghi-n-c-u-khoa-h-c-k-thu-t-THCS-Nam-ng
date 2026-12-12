@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đang mở liên kết QR – Bản đồ ký ức quê hương</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <main class="container" style="padding:48px 16px;">
+    <div id="hop-trang-thai-qr" class="admin-lock-box">
+      <div style="font-size:40px; margin-bottom:10px;">⏳</div>
+      <h1 style="font-size:22px; margin-bottom:8px;">Đang mở nội dung mã QR...</h1>
+      <p style="color:var(--mau-chu-phu);">Vui lòng chờ trong giây lát.</p>
+    </div>
+  </main>
+
+  <!-- Nạp bảng 10 mã QR dự phòng và tự động chuyển hướng tới trang đích -->
+  <script src="qr-du-phong.js"></script>
+  <script>
+    /* ------------------------------------------------------------------------
+       NHIỆM VỤ: Đọc tham số ?ma=qr01 trên đường dẫn, tra trong DANH_SACH_QR_DU_PHONG:
+       - Nếu đã gán "dichDen" -> chuyển hướng ngay sang đường dẫn đó.
+       - Nếu còn trống "" -> hiện thông báo thân thiện và nút về Trang chủ.
+       ------------------------------------------------------------------------ */
+    (function () {
+      var ma = (new URLSearchParams(window.location.search).get("ma") || "").trim().toLowerCase();
+      var ds = window.DANH_SACH_QR_DU_PHONG || [];
+      var mucTimThay = null;
+
+      for (var i = 0; i < ds.length; i++) {
+        if (ds[i].ma.toLowerCase() === ma) {
+          mucTimThay = ds[i];
+          break;
+        }
+      }
+
+      // Nếu mã đã có đường dẫn đích -> chuyển hướng tức thì
+      if (mucTimThay && mucTimThay.dichDen && mucTimThay.dichDen.trim() !== "") {
+        window.location.replace(mucTimThay.dichDen.trim());
+        return;
+      }
+
+      // Nếu mã đang để trống hoặc không hợp lệ -> hiển thị thông báo rõ ràng
+      var hop = document.getElementById("hop-trang-thai-qr");
+      var tenHienThi = mucTimThay ? mucTimThay.ten : "Mã QR dự phòng";
+      hop.innerHTML =
+        '<div style="font-size:42px; margin-bottom:10px;">🏷️</div>' +
+        '<span class="badge badge-neutral">' + (ma ? ma.toUpperCase() : "QR TRỐNG") + "</span>" +
+        '<h1 style="font-size:23px; margin:10px 0 8px;">' + tenHienThi + " đang sẵn sàng</h1>" +
+        '<p style="color:var(--mau-chu-phu); margin-bottom:20px;">' +
+        "Mã QR này hiện đang được dự phòng (chưa gán nội dung). Khi nhóm thực hiện cập nhật đường dẫn đích trong tệp <code>qr/qr-du-phong.js</code>, quét lại đúng mã QR này sẽ tự động mở nội dung mới." +
+        "</p>" +
+        '<div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">' +
+        '<a class="btn btn-primary" href="../index.html">🏠 Về Trang chủ</a>' +
+        '<a class="btn btn-outline" href="../gioi-thieu-san-pham.html">🧺 Xem các sản phẩm</a>' +
+        "</div>";
+    })();
+  </script>
+</body>
+</html>

@@ -1,18 +1,20 @@
 /* ============================================================================
    TỆP: qr/qr-chinh.js
-   NHIỆM VỤ: Quản lý độc lập 2 Mã QR Chính trong thư mục tách riêng (webapp/qr/):
-             - Mã QR 1: Quét dẫn ra Trang chủ (index.html)
-             - Mã QR 2: Quét dẫn ra Trang giới thiệu chung tất cả sản phẩm
-                        3 cột (gioi-thieu-san-pham.html)
-   LƯU Ý:    Trang này dùng chung mã PIN quản trị trong data/site-config.js
-             (mặc định "namdong2026" hoặc mở nhanh bằng đuôi ?admin=1).
+   NHIỆM VỤ: Quản lý độc lập các mã QR trong thư mục tách riêng (webapp/qr/):
+             1) 2 Mã QR Chính:
+                - Mã QR 1: Quét dẫn ra Trang chủ (index.html)
+                - Mã QR 2: Quét dẫn ra Trang Giới thiệu các sản phẩm (gioi-thieu-san-pham.html)
+             2) Bộ 10 Mã QR Trống / Dự phòng (qr01 -> qr10):
+                - Trỏ cố định về qr/go.html?ma=qr01 ... qr10.
+                - Sau này chỉ cần sửa đích đến trong qr/qr-du-phong.js là đổi
+                  nội dung trang đích mà không cần in lại mã QR.
    ============================================================================ */
 
 var KHOA_ADMIN_QR = "namdong_che_do_admin";
 
 /* ----------------------------------------------------------------------------
-   HÀM 1: kiemTraQuyenAdmin()
-   Nhiệm vụ: Kiểm tra đã đăng nhập chế độ Quản trị hay chưa (hỗ trợ ?admin=1).
+   HÀM 1: kiemTraQuyenAdmin() & dangNhapQuanTriQr()
+   Nhiệm vụ: Bảo vệ khu vực quản lý QR bằng mã PIN trong data/site-config.js.
    ---------------------------------------------------------------------------- */
 function kiemTraQuyenAdmin() {
   var thamSo = new URLSearchParams(window.location.search).get("admin");
@@ -27,10 +29,6 @@ function kiemTraQuyenAdmin() {
   }
 }
 
-/* ----------------------------------------------------------------------------
-   HÀM 2: dangNhapQuanTriQr()
-   Nhiệm vụ: Hỏi mã PIN từ SITE_CONFIG.maPinQuanTri để mở khóa trang quản lý QR.
-   ---------------------------------------------------------------------------- */
 function dangNhapQuanTriQr() {
   var maPinDung = (window.SITE_CONFIG && window.SITE_CONFIG.maPinQuanTri) || "";
   if (maPinDung !== "") {
@@ -46,7 +44,7 @@ function dangNhapQuanTriQr() {
 }
 
 /* ----------------------------------------------------------------------------
-   HÀM 3: layDuongDanGocWebsite()
+   HÀM 2: layDuongDanGocWebsite()
    Nhiệm vụ: Tự suy ra đường dẫn thư mục gốc của website (bỏ phần "qr/index.html"
              hoặc "qr/" ở cuối đường dẫn hiện tại).
    ---------------------------------------------------------------------------- */
@@ -56,11 +54,10 @@ function layDuongDanGocWebsite() {
 }
 
 /* ----------------------------------------------------------------------------
-   HÀM 4: veHaiMaQr(duongDanGoc)
-   Nhiệm vụ: Vẽ đúng 2 thẻ Mã QR lớn sắc nét (Trang chủ & Giới thiệu sản phẩm).
+   HÀM 3: veHaiMaQr(duongDanGoc)
+   Nhiệm vụ: Vẽ đúng 2 thẻ Mã QR chính (Trang chủ & Trang Giới thiệu các sản phẩm).
    ---------------------------------------------------------------------------- */
 function veHaiMaQr(duongDanGoc) {
-  // Nếu chạy trên mạng (http/https) thì link Trang chủ gọn là đường dẫn gốc
   var urlTrangChu = duongDanGoc.indexOf("http") === 0 ? duongDanGoc : duongDanGoc + "index.html";
   var urlSanPham = duongDanGoc + "gioi-thieu-san-pham.html";
 
@@ -110,12 +107,62 @@ function veHaiMaQr(duongDanGoc) {
 
     luoi.appendChild(the);
 
-    // Sinh hình mã QR nét lớn 210x210px
     if (window.QRCode) {
       new QRCode(document.getElementById(muc.idKhung), {
         text: muc.url,
         width: 210,
         height: 210,
+        colorDark: "#1f412b",
+        colorLight: "#ffffff"
+      });
+    }
+  });
+}
+
+/* ----------------------------------------------------------------------------
+   HÀM 4: veMuoiMaQrDuPhong(duongDanGoc)
+   Nhiệm vụ: Đọc 10 mã trong qr/qr-du-phong.js để vẽ 10 thẻ mã QR trống dự phòng.
+             Mỗi mã trỏ cố định tới: <duongDanGoc>qr/go.html?ma=qr01 .. qr10.
+   ---------------------------------------------------------------------------- */
+function veMuoiMaQrDuPhong(duongDanGoc) {
+  var luoi = document.getElementById("luoi-10-ma-qr");
+  var ds = window.DANH_SACH_QR_DU_PHONG || [];
+  luoi.innerHTML = "";
+
+  ds.forEach(function (muc) {
+    var idKhung = "qr-du-phong-" + muc.ma;
+    var urlCoDinh = duongDanGoc + "qr/go.html?ma=" + encodeURIComponent(muc.ma);
+    var daGan = muc.dichDen && muc.dichDen.trim() !== "";
+
+    var nhanTrangThai = daGan
+      ? '<span class="badge badge-dua">✅ Đã gán đích</span>'
+      : '<span class="badge badge-neutral">⚪ Đang trống</span>';
+
+    var moTaTrangThai = daGan
+      ? "Đang trỏ tới: " + muc.dichDen
+      : (muc.ghiChu || "Chưa gán nội dung — sửa trong qr/qr-du-phong.js khi cần dùng");
+
+    var the = document.createElement("div");
+    the.className = "qr-label-card";
+    the.innerHTML =
+      '<div class="qr-label-header">' + muc.ma.toUpperCase() + " • Nam Động – Thiên Phủ</div>" +
+      nhanTrangThai +
+      '<div class="qr-canvas-holder" id="' + idKhung + '"></div>' +
+      '<strong style="font-size:15.5px;">' + muc.ten + "</strong>" +
+      '<div class="no-print" style="font-size:12px; color:var(--mau-chu-phu); word-break:break-all;">' + moTaTrangThai + "</div>" +
+      '<div class="no-print" style="display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin-top:6px;">' +
+      '<button type="button" class="btn btn-primary btn-sm" onclick="taiAnhQr(\'' + idKhung + '\', \'QR_Du_Phong_' + muc.ma.toUpperCase() + '.png\')">⬇️ Tải PNG</button>' +
+      '<button type="button" class="btn btn-soft btn-sm" onclick="saoChepLink(\'' + urlCoDinh + '\')">📋 Link</button>' +
+      '<a class="btn btn-outline btn-sm" href="go.html?ma=' + encodeURIComponent(muc.ma) + '" target="_blank">Thử</a>' +
+      "</div>";
+
+    luoi.appendChild(the);
+
+    if (window.QRCode) {
+      new QRCode(document.getElementById(idKhung), {
+        text: urlCoDinh,
+        width: 155,
+        height: 155,
         colorDark: "#1f412b",
         colorLight: "#ffffff"
       });
@@ -152,16 +199,15 @@ function saoChepLink(url) {
 }
 
 /* ----------------------------------------------------------------------------
-   HÀM 6: Khởi chạy trang Quản lý 2 Mã QR Chính
+   HÀM 6: Khởi chạy trang Quản lý 2 Mã QR Chính & 10 Mã QR Dự phòng
    ---------------------------------------------------------------------------- */
 document.addEventListener("DOMContentLoaded", function () {
-  // Nếu chưa bật Admin thì hiện khung khóa gọn đẹp yêu cầu nhập mã PIN
   if (!kiemTraQuyenAdmin()) {
     document.getElementById("vung-chinh-qr").innerHTML =
       '<div class="container"><div class="admin-lock-box">' +
       '<div style="font-size:40px; margin-bottom:10px;">🔐</div>' +
-      '<h1 style="font-size:24px; margin-bottom:10px;">Khu vực Quản lý 2 Mã QR Chính</h1>' +
-      '<p style="color:var(--mau-chu-phu); margin-bottom:20px;">Vui lòng nhập mã PIN quản trị để xem, tải và in 2 mã QR chính của dự án.</p>' +
+      '<h1 style="font-size:24px; margin-bottom:10px;">Khu vực Quản lý Mã QR</h1>' +
+      '<p style="color:var(--mau-chu-phu); margin-bottom:20px;">Vui lòng nhập mã PIN quản trị để xem, tải và in 2 mã QR chính cùng 10 mã QR dự phòng.</p>' +
       '<div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">' +
       '<button type="button" class="btn btn-primary" onclick="dangNhapQuanTriQr()">🔐 Nhập mã PIN quản trị</button>' +
       '<a class="btn btn-soft" href="../index.html">← Về Trang chủ</a>' +
@@ -174,6 +220,7 @@ document.addEventListener("DOMContentLoaded", function () {
   oNhap.value = duongDanGoc;
 
   veHaiMaQr(duongDanGoc);
+  veMuoiMaQrDuPhong(duongDanGoc);
 
   document.getElementById("nut-cap-nhat-2qr").addEventListener("click", function () {
     var gocMoi = oNhap.value.trim();
@@ -181,7 +228,9 @@ document.addEventListener("DOMContentLoaded", function () {
       gocMoi += "/";
       oNhap.value = gocMoi;
     }
-    veHaiMaQr(gocMoi || duongDanGoc);
+    var gocDung = gocMoi || duongDanGoc;
+    veHaiMaQr(gocDung);
+    veMuoiMaQrDuPhong(gocDung);
   });
 
   document.getElementById("nut-in-2qr").addEventListener("click", function () {

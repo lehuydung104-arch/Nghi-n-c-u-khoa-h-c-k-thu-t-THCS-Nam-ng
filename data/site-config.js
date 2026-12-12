@@ -11,7 +11,7 @@ window.SITE_CONFIG = {
   phuDeDuAn: "Số hóa tri thức nghề truyền thống và quảng bá sản phẩm thủ công địa phương",
   donViThucHien: "Trường Tiểu học và THCS Nam Động",
   diaPhuong: "Xã Thiên Phủ",
-  phienBan: "v1.3.0 (Trang giới thiệu SP 3 cột & Thư mục quản lý 2 Mã QR)",
+  phienBan: "v1.4.0 (Bổ sung bộ 10 Mã QR trống dự phòng)",
   namThucHien: "2026",
 
   // Mã PIN để bật chế độ Quản trị (hiện mục Thêm ảnh, Xưởng mã QR, Dán thử video)
